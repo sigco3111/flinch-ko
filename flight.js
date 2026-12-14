@@ -224,7 +224,7 @@ function missionResults(){
  let next=r.won&&s.i+1<stages.length&&s.i+1<=unlocked()&&!invited;
  let action=next?act('go-'+(s.i+1),'Next · Level '+pad(s.i+2)):r.won&&last&&!invited?act('campaign','전체 레벨','flag'):act('again',invited?'다시 레이스':'레벨 재도전','retry');
  const links='<div class="row endlinks">'+btn('film','Replay','flat','play')+(next||r.won&&last&&!invited?btn('again','Retry','flat','retry'):'')+btn('campaign',invited?'Campaign':'Levels')+btn('home','Home')+'</div>';
- let body=tag('레벨 '+pad(s.i+1)+' · '+s.course.name)+'<h2>'+headline+'</h2><div class="award">'+starRow(n)+'</div><div class="grid">'+stat('Score',fmt(r.pts))+stat('Rings',r.rings+' / '+s.n)+stat(s.kind==='phase'?'Phase':'Streak',s.kind==='phase'?r.phaseUses:r.best)+'</div>'+(goldCount(r)?goldMark(r.golds,goldCount(r)):'')+'<div class="resultnote">'+note+'</div><div class="stack">'+action+(wonSilver?act('goldDuel','아스트라 골드 · '+fmt(goldRun.score),'power','secondary'):recordRace?act('challenge','아스트라와 레이스 · '+fmt(benchmark.score),'power','secondary'):'')+act('share','내 고스트 공유','share','secondary')+links+'</div>';
+ let body=tag('레벨 '+pad(s.i+1)+' · '+s.course.name)+'<h2>'+headline+'</h2><div class="award">'+starRow(n)+'</div><div class="grid">'+stat('점수',fmt(r.pts))+stat('링',r.rings+' / '+s.n)+stat(s.kind==='phase'?'페이즈':'연속',s.kind==='phase'?r.phaseUses:r.best)+'</div>'+(goldCount(r)?goldMark(r.golds,goldCount(r)):'')+'<div class="resultnote">'+note+'</div><div class="stack">'+action+(wonSilver?act('goldDuel','아스트라 골드 · '+fmt(goldRun.score),'power','secondary'):recordRace?act('challenge','아스트라와 레이스 · '+fmt(benchmark.score),'power','secondary'):'')+act('share','내 고스트 공유','share','secondary')+links+'</div>';
  sheet('result',body)
 }
 
@@ -304,7 +304,7 @@ function prepare(resume){
  let r=race;
  const startX=helm.cursor;
  if(!resume)helm.reset();
- view('fly','<div class="full cockpit" id="air" aria-label="'+instructions()+'"><div class="chrome"><div><span class="label" id="level"></span><span class="display sectorName" id="sector"></span><div class="hull" id="hull"></div></div><div class="rightScore"><div><div class="label">점수</div><div id="score" class="number">0</div></div>'+circ('camera','camera','카메라 전환')+circ('pause','pause','Pause')+'</div></div><div class="track"><div class="trackbar"><i id="progress"></i>'+(r.splits?r.splits.map(z=>'<b style="left:'+100*(z-r.mission.from)/r.mission.len+'%"></b>').join(''):r.mission?'':splits)+'</div><div class="label"><span id="km"></span><span id="target"></span></div></div><div class="stamp" id="stamp"></div><div id="cue"></div><div class="instruments"><div class="speed"><div class="tiny" id="streak"></div><span class="number" id="speed"></span><span class="label">km/h</span></div><button class="power" data-do="phase" id="power"><span class="label" id="charge"></span><span class="cells" id="cells"></span></button></div></div>');
+ view('fly','<div class="full cockpit" id="air" aria-label="'+instructions()+'"><div class="chrome"><div><span class="label" id="level"></span><span class="display sectorName" id="sector"></span><div class="hull" id="hull"></div></div><div class="rightScore"><div><div class="label">점수</div><div id="score" class="number">0</div></div>'+circ('camera','camera','카메라 전환')+circ('pause','pause','일시정지')+'</div></div><div class="track"><div class="trackbar"><i id="progress"></i>'+(r.splits?r.splits.map(z=>'<b style="left:'+100*(z-r.mission.from)/r.mission.len+'%"></b>').join(''):r.mission?'':splits)+'</div><div class="label"><span id="km"></span><span id="target"></span></div></div><div class="stamp" id="stamp"></div><div id="cue"></div><div class="instruments"><div class="speed"><div class="tiny" id="streak"></div><span class="number" id="speed"></span><span class="label">km/h</span></div><button class="power" data-do="phase" id="power"><span class="label" id="charge"></span><span class="cells" id="cells"></span></button></div></div>');
  helm.anchor(startX);
  intro=resume?.65:r.mission?1.57:1.26;movement=0;headUntil=0;why='';startEmitted=false;previous=performance.now();
  engine();synth.tone(62,427,0,.8,.18,'triangle',.69);synth.tone(390,1100,0,1.17,.25,'wind',.99);paintHUD();
@@ -316,13 +316,13 @@ function paintHUD(){
  set('km',km(courseDist(r))+(s?' / '+km(s.len):''));
  if(s&&type!=='invitation'){
   let [val,need,word]=goal(r);
-  set('target',s.kind==='rival'?s.goal+' '+fmt(r.pacer.score):(s.kind==='rings'?'Rings':s.kind==='chain'?'Streak':'Phase')+' '+val+(val>=need?' ✓':' / '+need));
+  set('target',s.kind==='rival'?s.goal+' '+fmt(r.pacer.score):(s.kind==='rings'?'링':s.kind==='chain'?'연속':'페이즈')+' '+val+(val>=need?' ✓':' / '+need));
  }else set('target',r.ghost?(type==='invitation'&&finalInvite?r.ghost.label+' ':r.ghost.bot?'BOT ':'라이벌 ')+fmt(r.ghost.score):km(finish).toUpperCase());
  const g=r.list[r.i];
  $('progress').style.transform='scaleX('+courseDist(r)/(s?.len||finish)+')';
  if(s)Rift.chart?.(r,$('progress'));
  if($('hull').dataset.lives!=r.hull){$('hull').dataset.lives=r.hull;$('hull').innerHTML=Array.from({length:r.maxHull},(_,i)=>'<span class="'+(i<r.hull?'on'+(r.hull===1?' danger':''):'')+'"></span>').join('')}
- set('speed',Math.round(r.velocity*3.6));set('streak',r.combo>1?r.combo+' STREAK · ×'+Math.min(5,1+Math.floor(r.combo/4)):'Velocity');
+ set('speed',Math.round(r.velocity*3.6));set('streak',r.combo>1?r.combo+' 연속 · ×'+Math.min(5,1+Math.floor(r.combo/4)):'속도');
  const ready=r.charge===3,boost=r.warp>0,mode=boost?'active':ready?'ready':'';
  set('charge',boost?'페이즈 '+r.warp.toFixed(1)+' s':ready?phone()?'Tap to phase':'페이즈 · 스페이스':'페이즈 '+r.charge+' / 3');
  $('power').className='파워 '+mode;
@@ -375,7 +375,7 @@ function results(){
  const r=race,g=r.ghost,beats=g&&r.pts>g.score;
  let headline=g?beats?'라이벌 격파':r.pts===g.score?'동률':'고스트 승리':r.won?'탈출 성공':best?'새 기록':'비행 종료';
  let note=g?'라이벌 점수 &nbsp; '+fmt(g.score):r.won?'전체 '+count+' 월드 클리어':r.practice?'연습 비행':modes[r.difficulty]+' · '+worlds[r.sector];
- let body=tag(note)+'<h2>'+headline+'</h2><div class="big aqua">'+fmt(r.pts)+'</div><div class="grid">'+stat('Distance',km(r.z))+stat('Rings',r.rings)+stat('Streak',r.best)+'</div><div class="tiny">'+r.time.toFixed(1)+' s &nbsp; · &nbsp; '+Math.round(r.velocity*3.6)+' km/h &nbsp; · &nbsp; '+r.near+' close calls</div>';
+ let body=tag(note)+'<h2>'+headline+'</h2><div class="big aqua">'+fmt(r.pts)+'</div><div class="grid">'+stat('거리',km(r.z))+stat('링',r.rings)+stat('연속',r.best)+'</div><div class="tiny">'+r.time.toFixed(1)+' s &nbsp; · &nbsp; '+Math.round(r.velocity*3.6)+' km/h &nbsp; · &nbsp; '+r.near+' close calls</div>';
  body+='<p class="lead">'+(beats?'You beat the ghost. Send your own flight to a friend.':r.won?'You cleared the final gate. Send your ghost to the next pilot.':r.rings<3?'Aim the nose through the blue opening. Stay clear of red barriers.':'링 3개를 통과해 페이즈를 발동하면 벽을 뚫을 수 있습니다.')+'</p>';
  body+='<div class="stack">'+act('again','다시 레이스','retry')+(!r.practice?act('share','내 고스트 공유','share','secondary'):'')+'<div class="row endlinks">'+btn('film','Replay','flat','play')+btn('sectors','Worlds','flat','flag')+btn('home','Home')+'</div></div>';
  sheet('result',body)
@@ -412,7 +412,7 @@ hud.addEventListener('click',e=>{
  if(a.startsWith('go-')){launch(+a.slice(3));return}
  if(a.startsWith('brief-')){brief(+a.slice(6));return}
  if(a.startsWith('pick-')){let x=+a.slice(5);if(fleet[x].at<=unlocked()){pref.craft=x;save();hangar()}return}
- if(a.startsWith('mode')){pref.diff=+a.at(-1);save();quick();notice(['Sprint · 5 lives · 454 km/h start','인페르노 · 목숨 4개 · 558 km/h 시작','싱귤래리티 · 목숨 3개 · 667 km/h 시작'][pref.diff])}
+ if(a.startsWith('mode')){pref.diff=+a.at(-1);save();quick();notice(['스프린트 · 목숨 5개 · 454 km/h 시작','인페르노 · 목숨 4개 · 558 km/h 시작','싱귤래리티 · 목숨 3개 · 667 km/h 시작'][pref.diff])}
  else if(a.startsWith('sector'))start('run',+a.slice(6));
  else if(a.startsWith('opt-')){let k=a.slice(4);pref[k]=!pref[k];save();settings()}
  else actions[a]?.();
