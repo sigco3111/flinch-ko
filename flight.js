@@ -177,7 +177,7 @@ function campaign(){
 function brief(i){
  let s=stages[i],locked=i>unlocked();
  let text=locked?'다음 루트를 열려면 레벨 '+pad(i)+'을 클리어하세요. '+stepHint(s)+'하면 보너스 별 획득.':'완주하면 별 1개. '+stepHint(s)+'하면 2개. 둘 다 벽 충돌 없이 해내면 3개.';
- sheet('brief',tag('레벨 '+pad(i+1)+' · '+s.course.name)+'<h2>'+s.name+'</h2><div class="banner" style="background-image:url('+s.course.sky+'.webp)"><img src="'+shipImage(pref.craft)+'" alt=""></div>'+starRow(progress[i])+'<p class="lead">'+text+'</p><div class="tiny">'+km(s.len)+' &nbsp; / &nbsp; '+s.n+' rings &nbsp; / &nbsp; '+s.life+' lives</div><div class="startSpeed">Starts at '+fmt(s.speed*3.6)+' km/h</div>'+(locked?'':goldMark(pref.goldRuns[i],goldCount(make(i))))+'<div class="stack">'+(locked?act('go-'+current(),'레벨 비행 '+pad(current()+1)):act('go-'+i,'레벨 비행 '+pad(i+1)))+btn('campaign','전체 레벨','flat','flag')+'</div>','campaign')
+ sheet('brief',tag('레벨 '+pad(i+1)+' · '+s.course.name)+'<h2>'+s.name+'</h2><div class="banner" style="background-image:url('+s.course.sky+'.webp)"><img src="'+shipImage(pref.craft)+'" alt=""></div>'+starRow(progress[i])+'<p class="lead">'+text+'</p><div class="tiny">'+km(s.len)+' &nbsp; / &nbsp; '+s.n+'개 링 &nbsp; / &nbsp; '+s.life+' lives</div><div class="startSpeed">시작 속도 '+fmt(s.speed*3.6)+' km/h</div>'+(locked?'':goldMark(pref.goldRuns[i],goldCount(make(i))))+'<div class="stack">'+(locked?act('go-'+current(),'레벨 비행 '+pad(current()+1)):act('go-'+i,'레벨 비행 '+pad(i+1)))+btn('campaign','전체 레벨','flat','flag')+'</div>','campaign')
 }
 function hangar(){
  const slots=fleet.map(({name,at},i)=>{
@@ -375,7 +375,7 @@ function results(){
  const r=race,g=r.ghost,beats=g&&r.pts>g.score;
  let headline=g?beats?'라이벌 격파':r.pts===g.score?'동률':'고스트 승리':r.won?'탈출 성공':best?'새 기록':'비행 종료';
  let note=g?'라이벌 점수 &nbsp; '+fmt(g.score):r.won?'전체 '+count+' 월드 클리어':r.practice?'연습 비행':modes[r.difficulty]+' · '+worlds[r.sector];
- let body=tag(note)+'<h2>'+headline+'</h2><div class="big aqua">'+fmt(r.pts)+'</div><div class="grid">'+stat('거리',km(r.z))+stat('링',r.rings)+stat('연속',r.best)+'</div><div class="tiny">'+r.time.toFixed(1)+' s &nbsp; · &nbsp; '+Math.round(r.velocity*3.6)+' km/h &nbsp; · &nbsp; '+r.near+' close calls</div>';
+ let body=tag(note)+'<h2>'+headline+'</h2><div class="big aqua">'+fmt(r.pts)+'</div><div class="grid">'+stat('거리',km(r.z))+stat('링',r.rings)+stat('연속',r.best)+'</div><div class="tiny">'+r.time.toFixed(1)+' s &nbsp; · &nbsp; '+Math.round(r.velocity*3.6)+' km/h &nbsp; · &nbsp; '+r.near+' 회 근접 통과</div>';
  body+='<p class="lead">'+(beats?'You beat the ghost. Send your own flight to a friend.':r.won?'You cleared the final gate. Send your ghost to the next pilot.':r.rings<3?'Aim the nose through the blue opening. Stay clear of red barriers.':'링 3개를 통과해 페이즈를 발동하면 벽을 뚫을 수 있습니다.')+'</p>';
  body+='<div class="stack">'+act('again','다시 레이스','retry')+(!r.practice?act('share','내 고스트 공유','share','secondary'):'')+'<div class="row endlinks">'+btn('film','Replay','flat','play')+btn('sectors','Worlds','flat','flag')+btn('home','Home')+'</div></div>';
  sheet('result',body)
