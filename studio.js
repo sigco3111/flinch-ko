@@ -46,23 +46,23 @@ class Reel{
  }
  play(on){
   this.playing=on;this.start=performance.now();
-  this.pause.textContent=on?'Pause':'Play';
+  this.pause.textContent=on?'일시정지':'재생';
   if(on&&this.position>=this.end)this.position=0;
  }
- switch(){this.pov=!this.pov;this.cam.textContent=this.pov?'Chase':'Cockpit';this.render(this.position)}
+ switch(){this.pov=!this.pov;this.cam.textContent=this.pov?'추적':'Cockpit';this.render(this.position)}
  open(host,renderer,exit,notify,calm){
   this.display=renderer;this.calm=calm;this.quit=exit;this.notify=notify;
   let codec=type();
-  host.innerHTML='<section class="theater"><div class="film-head"><button id="back">‹ Score</button><span id="film-pts"></span><button id="film-cam">Cockpit</button></div><div class="film-base"><div class="film-line"><button id="film-play">Pause</button><input type="range" min="0" max="'+this.end+'" step=".001" value="0" aria-label="Replay time" id="timeline"><span id="clock"></span></div><div class="film-tools"><button id="photo">Save photo</button><button id="slow">1× speed</button>'+(codec?'<button id="clip">Save 8s clip</button>':'')+'</div></div></section>';
+  host.innerHTML='<section class="theater"><div class="film-head"><button id="back">‹ 점수</button><span id="film-pts"></span><button id="film-cam">조종석</button></div><div class="film-base"><div class="film-line"><button id="film-play">일시정지</button><input type="range" min="0" max="'+this.end+'" step=".001" value="0" aria-label="Replay time" id="timeline"><span id="clock"></span></div><div class="film-tools"><button id="photo">사진 저장</button><button id="slow">1× 속도</button>'+(codec?'<button id="clip">8초 클립 저장</button>':'')+'</div></div></section>';
   const get=id=>host.querySelector('#'+id);
   Object.assign(this,{bar:get('timeline'),counter:get('clock'),pts:get('film-pts'),pause:get('film-play'),cam:get('film-cam'),panel:get('back'),clip:get('clip'),live:true,rate:1,recording:false});
   this.panel.onclick=()=>this.close();
   this.pause.onclick=()=>this.play(!this.playing);
-  this.cam.textContent=this.pov?'Chase':'Cockpit';
+  this.cam.textContent=this.pov?'추적':'Cockpit';
   this.cam.onclick=()=>this.switch();
   this.bar.oninput=()=>{this.play(false);this.render(+this.bar.value)};
   get('photo').onclick=()=>this.photo();
-  get('slow').onclick=e=>{this.rate=this.rate===1?.35:1;e.target.textContent=this.rate+'× speed'};
+  get('slow').onclick=e=>{this.rate=this.rate===1?.35:1;e.target.textContent=this.rate+'× 속도'};
   if(codec)this.clip.onclick=()=>this.movie(codec,host);
   this.render(max(0,(this.peak||this.end)-4.2));this.play(!calm);
  }
@@ -78,7 +78,7 @@ class Reel{
     let progress=Math.min(1,(t-this.begin)/(this.length*1000));
     this.render(this.cut+progress*this.length);
     this.drawCard(this.film,false);
-    this.clip.textContent='Saving '+round(progress*100)+'%';
+    this.clip.textContent='저장 중 '+round(progress*100)+'%';
     if(progress===1&&this.rec.state==='recording'){this.rec.stop();this.recording=false}
   }else if(this.playing){
     this.render(this.position+dt*this.rate);
@@ -109,7 +109,7 @@ class Reel{
   text('FLINCH',edge,edge+K*.047,.064);text('R I F T   R A C E R',edge,edge+.081*K,.0175,aqua);
   text((r.course?.name||Rift.worlds[r.sector]).toUpperCase(),w-edge,edge+.029*K,.03,'#fff','right');
   text(round(r.velocity*3.6)+' KM/H',w-edge,edge+.068*K,.028,aqua,'right');
-  text(photo?'BEAT MY GHOST':r.warp?'PHASE SHIFT':r.combo+'×  STREAK',edge,h-edge-K*.095,.026,aqua);
+  text(photo?'내 고스트를 이겨봐':r.warp?'페이즈 시프트':r.combo+'×  연속',edge,h-edge-K*.095,.026,aqua);
   text(fmt(photo?this.race.pts:r.pts),edge,h-edge,.088);
   text(photo?(this.race.z/1000).toFixed(2)+' KM':(r.z/1000).toFixed(2)+' KM',w-edge,h-edge-K*.052,.039,'#fff','right');
   text('BIGAL1486.GITHUB.IO/FLINCH',w-edge,h-edge,.0215,aqua,'right');
@@ -118,7 +118,7 @@ class Reel{
  photo(){
   this.play(false);this.render(this.position);
   let card=this.card();this.drawCard(card,true);
-  card.toBlob(blob=>{if(blob)download(blob,'FLINCH-'+this.race.pts+'.jpg');else this.notify('Could not save this photo')},'image/jpeg',.94);
+  card.toBlob(blob=>{if(blob)download(blob,'FLINCH-'+this.race.pts+'.jpg');else this.notify('이 사진을 저장할 수 없습니다')},'image/jpeg',.94);
  }
  movie(mime,host){
   if(this.recording)return;
@@ -126,7 +126,7 @@ class Reel{
   const finish=()=>{
     if(this.stream)for(let t of this.stream.getTracks())t.stop();
     this.recording=false;this.stream=null;
-    host.querySelectorAll('.theater button, .theater input').forEach(b=>b.disabled=false);this.clip.textContent='Save 8s clip'
+    host.querySelectorAll('.theater button, .theater input').forEach(b=>b.disabled=false);this.clip.textContent='8초 클립 저장'
   };
   try{
    this.film=this.card(true);this.stream=this.film.captureStream(30);
@@ -138,12 +138,12 @@ class Reel{
     if(ok)download(new Blob(buffer,{type:mime.split(';')[0]}),'FLINCH-'+this.race.pts+(mime.includes('mp4')?'.mp4':'.webm'));
     finish()
    };
-   this.rec.onerror=()=>{this.cancel=true;this.notify('Clip encoding unavailable. Save a photo instead.');finish()};
+   this.rec.onerror=()=>{this.cancel=true;this.notify('클립 인코딩을 쓸 수 없습니다. 대신 사진을 저장하세요.');finish()};
    this.length=min(8,this.end);this.cut=Rift.clamp(this.position-this.length*.5,0,this.end-this.length);
    this.render(this.cut);this.drawCard(this.film,false);
    host.querySelectorAll('.theater button:not(#back), .theater input').forEach(b=>b.disabled=true);
    this.rec.start();this.begin=performance.now();this.recording=true;
-  }catch{finish();this.notify('Clip encoding unavailable. Save a photo instead.')}
+  }catch{finish();this.notify('클립 인코딩을 쓸 수 없습니다. 대신 사진을 저장하세요.')}
  }
 }
 Rift.Reel=Reel;

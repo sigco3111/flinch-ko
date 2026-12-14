@@ -235,7 +235,7 @@ class Velocity{
     edge([x-.57*side,9.66],[x,8.91],.23,color);
    }
    c.font='italic 900 '+1.44*u+'px Arial';c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';
-   c.fillText(final?'FINAL SPRINT':'SECTOR 02',0,-9.53*u,10.5*u);
+   c.fillText(final?'최종 스프린트':'섹터 02',0,-9.53*u,10.5*u);
    c.restore()
  }
  wall(c,v,r,z,lo,hi,salt){

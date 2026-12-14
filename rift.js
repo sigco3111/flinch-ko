@@ -55,7 +55,7 @@ class Race {
  event(type,msg='',value=0,dir=0){this.events.push({type,msg,value,dir});if(this.events.length>12)this.events.shift()}
  activate(){if(this.charge<3||this.warp>0||this.over)return false;
    if(this.mission)this.phaseUses++;this.charge=0;this.warp=2.15;this.pulse=1;this.flick=1;this.slow=0;
-   this.event('warp','PHASE SHIFT');return true;
+   this.event('warp','페이즈 시프트');return true;
  }
  step(dt,steer=0,auto=false){
    if(this.over)return;
@@ -98,16 +98,16 @@ class Race {
        this.flash=.42;
        if(bonusGate){
          this.charge=3;this.golds++;this.gleam=.42;bonus+=1000;
-         this.event('gold','GOLD · PHASE FULL',bonus,this.x/8)
+         this.event('gold','골드 · 페이즈 충전 완료',bonus,this.x/8)
        }else{
          if(!boost)this.charge=min(3,this.charge+1);
          if(!center&&offset>g.rad-.74&&!boost){this.near++;this.slow=.156}
-         this.event('pass',center?'BULLSEYE':this.slow?'CLOSE CALL':'CLEAN',bonus,this.x/8)
+         this.event('pass',center?'BULLSEYE':this.slow?'아슬아슬':'CLEAN',bonus,this.x/8)
        }
        this.pts+=bonus;
      }else if(wall){
        if(boost){this.pts+=350;this.pulse=.68;this.event('shatter','SHATTER',350)}
-       else {this.hull--;this.hit=.61;this.slow=.216;this.combo=0;this.event('hit','HULL HIT');if(!this.hull)this.over=true}
+       else {this.hull--;this.hit=.61;this.slow=.216;this.combo=0;this.event('hit','기체 피격');if(!this.hull)this.over=true}
      }else{this.combo=0;if(g.choice){this.pts+=50;this.event('pass','BYPASS',50)}}
      this.i++;
    }

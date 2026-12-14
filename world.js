@@ -18,11 +18,11 @@ const icons={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
 const btn=(action,txt,cl='',glyph='')=>'<button data-act="'+action+'" class="'+cl+'" aria-label="'+txt+'">'+(glyph?icon(glyph):'')+(cl==='round'?'':txt)+'</button>';
-const day=()=>btn('light','Change light','round','light'),speaker=()=>btn('sound',settings.sound?'Mute':'Unmute','round',settings.sound?'sound':'mute');
-const back='<a href="./">Race mode ↗</a>';
-const count=()=>r.count()+' / 12 beacons';
-const title=()=>r.k>3?(r.k===4?'North Ice Shelf':'South Ice Shelf'):dot(r.pos,islands[r.k].up)<.826?'Open Ocean':worlds[r.k];
-const controls=touch?'Drag to turn and climb. Hold Boost to accelerate.':'Steer with arrows or WASD. Hold Space to boost.';
+const day=()=>btn('light','조명 바꾸기','round','light'),speaker=()=>btn('sound',settings.sound?'음소거':'음소거 해제','round',settings.sound?'sound':'mute');
+const back='<a href="./">레이스 모드 ↗</a>';
+const count=()=>r.count()+' / 12 비콘';
+const title=()=>r.k>3?(r.k===4?'북쪽 빙상':'남쪽 빙상'):dot(r.pos,islands[r.k].up)<.826?'외해':worlds[r.k];
+const controls=touch?'드래그로 회전과 상승. 부스트를 누르고 있으면 가속.':'방향키나 WASD로 조종. 스페이스를 누르고 있으면 부스트.';
 const fmt=d=>d<995?round(d)+' m':(d/1000).toFixed(1)+' km';
 const lights=['Daylight','Sunset','Night'];
 function set(id,v){let a=$(id);if(a&&a.textContent!==v)a.textContent=v}
@@ -62,7 +62,7 @@ function region(i,init=false){
 }
 function mapLabel(){
  let progress=0;for(let j=0;j<3;j++)if(r.mask&(1<<(3*sel+j)))progress++;
- set('mapcount','Island 0'+(sel+1)+'   /   '+progress+' of 3 beacons');
+ set('mapcount','섬 0'+(sel+1)+'   /   비콘 '+progress+' / 3');
  set('island',worlds[sel]);
  let entry=$('route');
  entry.hidden=progress<3;entry.style.display=progress<3?'none':'inline-flex';
@@ -74,11 +74,11 @@ function mapLabel(){
 }
 function map(i,init=false){
  clear();phase='map';
- hub.innerHTML='<section class="map"><div class="header"><div class="wordmark"><img src="mark.svg" alt="FLINCH"><b>FREE FLIGHT</b></div><div class="actions">'+day()+speaker()+back+'</div></div><div class="panel"><div class="cap" id="mapcount"></div><h1 id="island"></h1><p>Light three beacons to open this race route. Find all 12 to unlock the aurora.</p><div class="pager">'+worlds.slice(0,4).map((w,i)=>'<button data-region="'+i+'" aria-label="'+w+'">0'+(i+1)+'</button>').join('')+'</div>'+btn('dive','Dive in','cta','play')+'<a href="./?routes" id="route" hidden>Race routes ↗</a></div><div class="tiny drag">Drag to spin &nbsp; · &nbsp; '+count()+'</div><div class="end">'+(r.count()===12?btn('reset','New expedition'):btn('help','Flight controls'))+'</div></section>';
+ hub.innerHTML='<section class="map"><div class="header"><div class="wordmark"><img src="mark.svg" alt="FLINCH"><b>자유 비행</b></div><div class="actions">'+day()+speaker()+back+'</div></div><div class="panel"><div class="cap" id="mapcount"></div><h1 id="island"></h1><p>비콘 3개를 켜면 이 레이스 루트가 열립니다. 12개를 모두 찾으면 오로라가 열립니다.</p><div class="pager">'+worlds.slice(0,4).map((w,i)=>'<button data-region="'+i+'" aria-label="'+w+'">0'+(i+1)+'</button>').join('')+'</div>'+btn('dive','들어가기','cta','play')+'<a href="./?routes" id="route" hidden>레이스 루트 ↗</a></div><div class="tiny drag">드래그로 회전 &nbsp; · &nbsp; '+count()+'</div><div class="end">'+(r.count()===12?btn('reset','새 탐험'):btn('help','비행 조작'))+'</div></section>';
  region(i,init);
 }
 function help(){
- phase='help';hub.innerHTML='<div class="sheet"><div class="cap">Free flight</div><h2>Find the gold</h2><p>'+controls+' The ship automatically clears the terrain. Follow the gold arrow and fly through each beacon. Turn on Guide to fly the route hands-free.</p><p>Light all three beacons on an island to open its race start. Pause to save a postcard or send your coordinates.</p>'+btn('map','Back to planet','cta')+'</div>'
+ phase='help';hub.innerHTML='<div class="sheet"><div class="cap">자유 비행</div><h2>골드를 찾아라</h2><p>'+controls+' 기체는 지형을 자동으로 피합니다. 골드 화살표를 따라 각 비콘을 통과하세요. 가이드를 켜면 손을 떼고 루트를 날 수 있습니다.</p><p>섬에서 비콘 3개를 모두 켜면 레이스 출발점이 열립니다. 일시정지하면 엽서를 저장하거나 좌표를 보낼 수 있습니다.</p>'+btn('map','행성으로 돌아가기','cta')+'</div>'
 }
 function dive(here){
  if(phase!=='map')return;
@@ -91,26 +91,26 @@ function dive(here){
  if(!here&&selectedByDrag){yaw=tLon;lat=tLat}
  if(!here&&abs(yaw-tLon)>.85)yaw=tLon;
  C0=orbital();enter=t;phase='dive';
- hub.innerHTML='<div class="footer"><div class="tiny">Descending · '+title()+'</div></div>';
+ hub.innerHTML='<div class="footer"><div class="tiny">하강 중 · '+title()+'</div></div>';
  audio.tone(210,46,0,2.63,.22,'triangle',1.5);
  audio.tone(130,2590,0,2.47,.47,'wind',1.65,.67)
 }
 function fly(){
  clear();phase='fly';firstT=t;
- hub.innerHTML='<div class="play"><div class="header"><div><div id="beacons" class="cap"></div><div class="place" id="place"></div></div><div class="actions">'+day()+btn('cam','Switch camera','round','camera')+btn('map','Planet map','round','globe')+btn('pause','Pause','round','pause')+'</div></div><div class="footer"><div class="metrics"><div class="tiny" id="height"></div><div id="velocity" class="num"></div><div class="tiny">km/h</div></div>'+btn('guide',guide?'Guide on':'Guide','guide')+btn('boost','Boost','boost')+'</div><div class="assist" id="hint"></div></div>';
+ hub.innerHTML='<div class="play"><div class="header"><div><div id="beacons" class="cap"></div><div class="place" id="place"></div></div><div class="actions">'+day()+btn('cam','카메라 전환','round','camera')+btn('map','행성 지도','round','globe')+btn('pause','일시정지','round','pause')+'</div></div><div class="footer"><div class="metrics"><div class="tiny" id="height"></div><div id="velocity" class="num"></div><div class="tiny">km/h</div></div>'+btn('guide',guide?'가이드 켜짐':'가이드','guide')+btn('boost','부스트','boost')+'</div><div class="assist" id="hint"></div></div>';
  controlsHUD()
 }
 function controlsHUD(){
- set('place',title());set('beacons',count());set('height',round(r.alt)+' m ASL');set('velocity',String(round(r.speed*3.6)));
+ set('place',title());set('beacons',count());set('height',round(r.alt)+' m');set('velocity',String(round(r.speed*3.6)));
  let b=hub.querySelector('.boost');if(b)b.classList.toggle('held',boost||keys.has('Space'));
  b=hub.querySelector('.guide');if(b){let k=r.count()===12?'Tour':'Guide';b.textContent=k+(guide?' on':'');b.setAttribute('aria-label',b.textContent);b.classList.toggle('on',guide);b.setAttribute('aria-pressed',String(guide))}
- let text=guide?'Guide on · Steer to take control':t-firstT<6?controls:'';
- if(r.count()===12)text=guide?'Tour on · Steer to take control':t-firstT<4?(mode===2?'Aurora unlocked':'Switch to night for the aurora'):'';
+ let text=guide?'가이드 켜짐 · 조종하면 직접 제어':t-firstT<6?controls:'';
+ if(r.count()===12)text=guide?'투어 켜짐 · 조종하면 직접 제어':t-firstT<4?(mode===2?'오로라 해금':'밤으로 바꾸면 오로라를 볼 수 있습니다'):'';
  let h=$('hint');h.hidden=!text;set('hint',text)
 }
 function pause(won=false){
  clear();phase='pause';
- hub.innerHTML='<div class="sheet"><div class="cap">'+count()+' · '+fmt(r.travel)+' flown</div><h2>'+(won?'Aurora unlocked':title())+'</h2><p>'+(won?'All four islands are lit. Keep flying under the northern lights.':'Your flight is paused. Save this view or give a friend a link to start here.')+'</p>'+btn('resume',won?'Fly the aurora':'Resume','cta','play')+'<div class="row">'+btn('postcard','Save photo')+btn('share','Copy location')+'</div><div class="row">'+btn('map','Planet map')+speaker()+back+'</div>'+(r.count()===12?btn('reset','New expedition'):'')+'</div>'
+ hub.innerHTML='<div class="sheet"><div class="cap">'+count()+' · 비행 거리 '+fmt(r.travel)+'</div><h2>'+(won?'오로라 해금':title())+'</h2><p>'+(won?'4개 섬이 모두 밝혀졌습니다. 오로라 아래에서 계속 비행하세요.':'비행이 일시정지되었습니다. 이 화면을 저장하거나 친구에게 여기서 시작할 링크를 보내세요.')+'</p>'+btn('resume',won?'오로라 비행':'계속하기','cta','play')+'<div class="row">'+btn('postcard','사진 저장')+btn('share','위치 복사')+'</div><div class="row">'+btn('map','행성 지도')+speaker()+back+'</div>'+(r.count()===12?btn('reset','새 탐험'):'')+'</div>'
 }
 function shareLink(){
  let lon=atan2(r.pos[0],r.pos[2]),lat=asin(r.pos[1]),E=east(lon),A=atan2(dot(r.face,E),dot(r.face,cross(r.pos,E)));
@@ -127,7 +127,7 @@ function postcard(){
  sky.draw(C,t,light(C),r.count()===12&&mode===2?1:0);a.drawImage(canvas,0,0);
  let unit=min(w,h)/800,gr=a.createLinearGradient(0,h*.70,0,h);gr.addColorStop(0,'#02081400');gr.addColorStop(1,'#020814e9');a.fillStyle=gr;a.fillRect(0,0,w,h);
  a.fillStyle='#fff';a.font='italic 1000 '+unit*49+'px Arial';a.fillText(title().toUpperCase(),unit*44,h-unit*85);
- a.font='bold '+unit*21+'px Arial';a.fillStyle='#79fff2';a.fillText('FLINCH     /     FREE FLIGHT      ·      '+round(r.alt)+' M',unit*46,h-unit*43);
+ a.font='bold '+unit*21+'px Arial';a.fillStyle='#79fff2';a.fillText('FLINCH     /     자유 비행      ·      '+round(r.alt)+' M',unit*46,h-unit*43);
  out.toBlob(blob=>{if(!blob)return;let link=document.createElement('a');link.download='FLINCH-'+title().replaceAll(' ','-')+'.jpg';link.href=URL.createObjectURL(blob);document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),45000)},'image/jpeg',.96);
 }
 function orbital(){
@@ -180,7 +180,7 @@ function sights(C,amount){
     c.restore()
   }
   let name=g.label.toUpperCase()+'  ·  '+fmt(D).toUpperCase();
-  if(abs(r.alt-g.alt)>171&&D<580)name=r.alt>g.alt?'DIVE  ↓':'CLIMB  ↑';
+  if(abs(r.alt-g.alt)>171&&D<580)name=r.alt>g.alt?'다이브  ↓':'상승  ↑';
   c.font='800 '+12*sc+'px Arial';let box=c.measureText(name).width+21*sc;
   let X=clamp(x,box*.5+10,w-box*.5-10),Y=off?y+27*sc:clamp(y-max(32*sc,106*q[2]+15*sc),.199*h,h*.76);
   c.fillStyle='#031222bf';c.fillRect(X-box*.5,Y-sc*13,box,26*sc);c.fillStyle=gold;c.textAlign='center';c.fillText(name,X,Y+4*sc)
@@ -251,7 +251,7 @@ function tick(ms){
     let g=r.step(dt/steps,steer,climb,boost||keys.has('Space'),guide);
     if(g){
      try{localStorage.setItem('flinch.orbit.1',String(r.mask))}catch{}
-     msg(((r.mask>>(g.k*3))&7)===7?worlds[g.k]+' · Route open':g.label+' lit');tone(548,.16);audio.tone(832,832,.085,.46,.13);audio.tone(1109,1109,.17,.68,.09);
+     msg(((r.mask>>(g.k*3))&7)===7?worlds[g.k]+' · 루트 개방':g.label+' 점등');tone(548,.16);audio.tone(832,832,.085,.46,.13);audio.tone(1109,1109,.17,.68,.09);
      if(r.count()===12){mode=2;guide=false;finishTime=t+1.33}
     }
   }
@@ -300,7 +300,7 @@ function act(a){
  if(a==='help'){help();return}
  if(a==='share'){share();return}
  if(a==='postcard'){postcard();return}
- if(a==='reset'){if(!confirm('Reset your beacons and their route unlocks for a new expedition?'))return;r.mask=0;finishTime=0;try{localStorage.removeItem('flinch.orbit.1')}catch{}mode=0;map(0)}
+ if(a==='reset'){if(!confirm('새 탐험을 위해 비콘과 루트 해금을 초기화할까요?'))return;r.mask=0;finishTime=0;try{localStorage.removeItem('flinch.orbit.1')}catch{}mode=0;map(0)}
 }
 hub.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;
@@ -350,6 +350,6 @@ async function boot(){
 }
 boot().catch(err=>{
  console.error(err);
- hub.innerHTML='<div class="sheet"><h2>Flight offline</h2><p>Free flight needs WebGL and a connection to load the islands.</p><button onclick="location.reload()">Try again</button>'+back+'</div>'
+ hub.innerHTML='<div class="sheet"><h2>오프라인 비행</h2><p>자유 비행은 WebGL과 섬을 불러올 연결이 필요합니다.</p><button onclick="location.reload()">다시 시도</button>'+back+'</div>'
 });
 })();

@@ -6,14 +6,14 @@ const points=arr=>arr.reduce((s,x)=>s+score(x),0);
 const modes={rush:'Quick play',daily:'Daily five',story:'Campaign',endless:'Endless',duel:'Duel',gauntlet:'Gauntlet'};
 const records={v:3,world:[null,null,null,null],rush:0,daily:0,date:'',endless:0,gauntlet:0,fast:0,dodges:0,runs:0,clean:0,duels:0,perfect:0,sound:true,music:true,shake:true,vibrate:true};
 const badgeList=[
- ['First move','Make your first dodge',s=>s.dodges>0],
- ['Ice cold','Dodge with 50 ms or less',s=>s.fast&&s.fast<=50],
- ['Clean sweep','Dodge all five in one quick run',s=>s.clean>0],
- ['Rush hour','Score 4,000 in quick play',s=>s.rush>=4000],
- ['Champion','Clear all four arenas',s=>s.world.every(Boolean)],
- ['Still here','Dodge 15 in endless',s=>s.endless>=15],
- ['Rival','Win a friend’s duel',s=>s.duels>0],
- ['Unflinching','Finish the 21-round gauntlet',s=>s.gauntlet>=21]
+ ['퍼스트 무브','첫 회피 성공',s=>s.dodges>0],
+ ['아이스 콜드','50ms 이하로 회피',s=>s.fast&&s.fast<=50],
+ ['클린 스윕','퀵 런에서 5개 모두 회피',s=>s.clean>0],
+ ['러시 아워','퀵 플레이에서 4,000점 달성',s=>s.rush>=4000],
+ ['챔피언','4개 아레나 모두 클리어',s=>s.world.every(Boolean)],
+ ['스틸 히어','엔들리스에서 15회 회피',s=>s.endless>=15],
+ ['라이벌','친구와의 듀얼 승리',s=>s.duels>0],
+ ['언플린칭','21라운드 건틀릿 완주',s=>s.gauntlet>=21]
 ];
 function generate(mode,seed,level=0){
   let rng=rand(seed),pick=x=>Math.floor(rng()*x),list=[];
