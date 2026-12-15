@@ -96,7 +96,7 @@ if(benchmark){
  assert.equal(benchmark.path.length,182);
  assert.equal(benchmark.end,stages[benchmark.stage].end);
  const race=make(benchmark.stage,benchmark);
- assert.equal(race.ghost.label,'Astra');
+ assert.equal(race.ghost.label,'아스트라');
  assert.equal(race.ghost.seed,race.seed);
  assert(Math.abs(benchmark.path.at(-1).z-race.mission.end)<50);
  while(!race.over){

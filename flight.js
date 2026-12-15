@@ -281,7 +281,7 @@ function sectors(){
 }
 function daily(){
  let k=today()%count;
- sheet('daily',tag('데일리 서킷 · '+new Date().toUTCString().slice(5,16))+'<h1>오늘의 코스</h1><div class="banner" style="background-image:url('+skies[k]+'.webp)"><img src="wing.webp" alt=""></div><p class="lead">오늘은 모두 같은 코스입니다. 인페르노 속도로 달려 자신 있다는 사람에게 고스트를 보내세요.</p><div class="tiny">오늘의 최고 &nbsp; '+fmt(pref.day===today()?pref.daily:0)+'</div><div class="stack">'+act('dailyGo','데일리 레이스')+'</div>')
+ sheet('daily',tag('데일리 서킷 · '+new Intl.DateTimeFormat('ko-KR',{dateStyle:'long',timeZone:'UTC'}).format(new Date()))+'<h1>오늘의 코스</h1><div class="banner" style="background-image:url('+skies[k]+'.webp)"><img src="wing.webp" alt=""></div><p class="lead">오늘은 모두 같은 코스입니다. 인페르노 속도로 달려 자신 있다는 사람에게 고스트를 보내세요.</p><div class="tiny">오늘의 최고 &nbsp; '+fmt(pref.day===today()?pref.daily:0)+'</div><div class="stack">'+act('dailyGo','데일리 레이스')+'</div>')
 }
 function duel(){
  resetDemo();menuTime=1;
@@ -317,7 +317,7 @@ function paintHUD(){
  if(s&&type!=='invitation'){
   let [val,need,word]=goal(r);
   set('target',s.kind==='rival'?s.goal+' '+fmt(r.pacer.score):(s.kind==='rings'?'링':s.kind==='chain'?'연속':'페이즈')+' '+val+(val>=need?' ✓':' / '+need));
- }else set('target',r.ghost?(type==='invitation'&&finalInvite?r.ghost.label+' ':r.ghost.bot?'BOT ':'라이벌 ')+fmt(r.ghost.score):km(finish).toUpperCase());
+ }else set('target',r.ghost?(type==='invitation'&&finalInvite?r.ghost.label+' ':r.ghost.bot?'봇 ':'라이벌 ')+fmt(r.ghost.score):km(finish).toUpperCase());
  const g=r.list[r.i];
  $('progress').style.transform='scaleX('+courseDist(r)/(s?.len||finish)+')';
  if(s)Rift.chart?.(r,$('progress'));
@@ -330,7 +330,7 @@ function paintHUD(){
  if($('cells').dataset.n!=r.charge){$('cells').dataset.n=r.charge;$('cells').innerHTML=[0,1,2].map(j=>'<i class="'+(j<r.charge?'charged':'')+'"></i>').join('')}
  let message=intro>0?'<span class="aqua">'+(r.time>0?'계속하기':s?s.name:'준비')+'</span><small>'+(type==='invitation'?fmt(r.ghost.score)+' 점 격파':s&&s.i>0?stepHint(s):instructionLine())+'</small>':r.newSector>0?'<span class="aqua">'+worlds[k]+'</span><small>목숨 +1 · +1,000</small>':headUntil>r.time?why:'';
  let key=message;if($('stamp').dataset.content!==key){$('stamp').innerHTML=message;$('stamp').dataset.content=key}
- let hint=r.time<2.5?steerHint():r.time<4.62?'파란 링은 점수, 빨간 벽은 충돌':ready&&r.time<9?(phone()?'Tap Phase to smash through walls':'스페이스로 벽 돌파'):r.time<6.3&&r.charge?'링 3개로 페이즈 충전':'';
+ let hint=r.time<2.5?steerHint():r.time<4.62?'파란 링은 점수, 빨간 벽은 충돌':ready&&r.time<9?(phone()?'페이즈 버튼을 눌러 벽을 돌파하세요':'스페이스로 벽 돌파'):r.time<6.3&&r.charge?'링 3개로 페이즈 충전':'';
  if(type==='invitation')hint=r.time<3.6?steerHint():'';
  else if(s&&s.i>0)hint=r.time<3.6?stepHint(s):ready&&s.kind==='phase'?(phone()?'지금 탭해 페이즈':'스페이스로 페이즈 발동'):'';
  if(intro<=0&&r.time<2.65&&!helm.finger?.drag)hint=steerHint();

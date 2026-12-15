@@ -41,7 +41,7 @@ class Reel{
   let state=this.at(t);this.display.frame(state,false,this.calm);
   this.position=state.time;this.last=state;
   this.bar.value=state.time;this.counter.textContent=clock(state.time)+' / '+clock(this.end);
-  this.pts.textContent=fmt(state.pts)+' PTS';
+  this.pts.textContent=fmt(state.pts)+' 점';
   return state
  }
  play(on){
