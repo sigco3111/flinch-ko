@@ -214,7 +214,7 @@ function finishMission(){
 function missionResults(){
  let r=race,s=r.mission,n=stars(r),[actual,need,target]=goal(r),last=s.i===stages.length-1,invited=type==='invitation',complete=unlocked()===stages.length;
  let headline=invited?(r.pts>r.ghost.score?(finalInvite?r.ghost.label+' 격파':'고스트 격파'):r.pts===r.ghost.score?'동률':finalInvite?r.ghost.label+' 승리':'고스트 승리'):!r.won?'다시 시도':last&&complete?'모든 레벨 클리어':n===3?'완벽한 비행':'레벨 클리어';
- let note=earned?'<button class="prize" data-do="hangar"><img src="'+shipImage(pref.craft)+'" alt=""><span>'+earned.name+' 해금 · 장착 중</span></button>':invited?('라이벌 점수 '+fmt(r.ghost.score)+' · '+(r.won?'완주 성공':'기체 손실')):!r.won?'파란 링 안으로 기수를 유지하세요. 페이즈로 빨간 벽을 뚫을 수 있습니다.':n===3?(complete?'캠페인 완료 · 별 '+starTotal()+' / '+3*stages.length:'별 3개 모두 획득'):(n===1?target+'하면 별 2개.':'같은 목표를 무피격으로 달성하면 별 3개.');
+ let note=earned?'<button class="prize" data-do="hangar"><img src="'+shipImage(pref.craft)+'" alt=""><span>'+earned.name+' 해금 · 장착 중</span></button>':invited?('라이벌 점수 '+fmt(r.ghost.score)+' · '+(r.won?'완주 성공':'기체 손실')):!r.won?'파란 링을 통과하세요. 페이즈로 벽을 뚫으세요.':n===3?(complete?'캠페인 완료 · 별 '+starTotal()+' / '+3*stages.length:'별 3개 모두 획득'):(n===1?target+'하면 별 2개.':'같은 목표를 무피격으로 달성하면 별 3개.');
  if(r.won&&r.ghost&&r.pts<=r.ghost.score&&r.phaseUses<2)note='페이즈는 링 점수를 2배로 합니다. 연속 통과 중에 사용해 격파하세요: '+fmt(r.ghost.score)+'.';
  const wonSilver=astra&&!expert&&invited&&r.won&&r.pts>r.ghost.score&&goldRun;
  const recordRace=benchmark?.stage===s.i&&r.won&&r.pacer&&r.pts>r.pacer.score&&(!invited||finalInvite&&!astra);

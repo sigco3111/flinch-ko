@@ -231,7 +231,7 @@ button.stageTicker{border-block:1px solid #fff4;width:100%;padding:11px 4px;just
 .shipPick .tiny{font-size:11px}
 .prize{padding:11px 14px;border-radius:10px;background:#0d4049;border:1px solid #71fff77f;color:#95ffff;font-weight:800;font-size:15px}
 .prize img{width:min(31%,120px)}
-.panel .resultnote{font-size:16px;line-height:1.39;color:#d8e3eb}
+.panel .resultnote{font-size:16px;line-height:1.39;color:#d8e3eb;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .crew .tag{margin-top:10px}
 .sun{color:#ffcf55}
 .pickups{display:flex;gap:5px;align-items:center;justify-content:center;margin:10px auto 12px;font-weight:800;font-size:14px;color:#ffd76d}
