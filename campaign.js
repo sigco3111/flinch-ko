@@ -9,36 +9,36 @@ const chapters=[
  [0,levels[0],[
  ['첫 비행',2860,18,121,5,'rings',11,17301],
  ['미스트 러너',3020,19,125,5,'chain',6,17302],
- ['Slipstream',3180,20,129,5,'rival','Kite',17303]]],
+ ['슬립스트림',3180,20,129,5,'rival','카이트',17303]]],
  [1,levels[1],[
  ['아이스 드리프트',3350,22,133,5,'rings',16,17321],
- ['Whiteout',3520,23,137,5,'phase',2,17322],
- ['콜드 프론트',3690,25,141,5,'rival','Frost',17323]]],
+ ['화이트아웃',3520,23,137,5,'phase',2,17322],
+ ['콜드 프론트',3690,25,141,5,'rival','프로스트',17323]]],
  [0,canyon,[
  ['선 처이서',3870,26,145,4,'chain',10,17331],
  ['아치 런',4050,28,149,4,'phase',3,17332],
- ['Afterburn',4240,30,153,4,'rival','Flare',17333]]],
+ ['애프터번',4240,30,153,4,'rival','플레어',17333]]],
  [2,levels[2],[
  ['하버 라이츠',4430,32,157,4,'rings',26,17341],
  ['레인 댄스',4630,34,161,4,'chain',15,17342],
- ['네온 러시',4830,36,165,4,'rival','Cipher',17343]]],
+ ['네온 러시',4830,36,165,4,'rival','사이퍼',17343]]],
  [3,levels[3],[
  ['애시 클라우드',5030,38,169,4,'phase',4,17351],
  ['레드 라인',5240,40,173,3,'rings',36,17352],
- ['Meltdown',5460,42,177,3,'rival','Cinder',17353]]],
+ ['멜트다운',5460,42,177,3,'rival','신더',17353]]],
  [1,north,[
  ['폴라 나이트',5680,45,181,3,'chain',22,17361],
  ['스카이 리본',5900,47,185,3,'phase',5,17362],
- ['파이널 라이트',6130,50,189,3,'rival','Nova',17363]]]
+ ['파이널 라이트',6130,50,189,3,'rival','노바',17363]]]
 ];
 const stages=chapters.flatMap(([k,course,table],chapter)=>table.map(([name,len,n,speed,life,kind,goal,seed],j)=>({k,course,chapter,j,name,len,n,speed,life,kind,goal,seed})));
 stages.forEach((s,i)=>{s.i=i;s.from=0;s.end=s.len;s.next=stages[i+1]?.course.sky;
  s.bend=Math.min(1.18,.765+.024*i);s.shift=(s.seed*179)%3937});
 const fleet=[
- {name:'Kestrel',at:0,flame:'#11dfff'},
- {name:'Manta',at:3,flame:'#157dff'},
- {name:'Solstice',at:9,flame:'#ff9a16'},
- {name:'Phantom',at:15,flame:'#c34cff'}
+ {name:'케스트럴',at:0,flame:'#11dfff'},
+ {name:'만타',at:3,flame:'#157dff'},
+ {name:'솔스티스',at:9,flame:'#ff9a16'},
+ {name:'팬텀',at:15,flame:'#c34cff'}
 ];
 
 // Original ghost links stay on the track they were recorded on.
@@ -148,7 +148,7 @@ const rivals=new Map();
 function sameLevelGhost(s,g){
  s=resolve(s,g);
  if(!g||g.seed!==s.seed||g.end<=s.from||g.end>s.end+1||g.difficulty!==0)return;
- return {...g,path:g.path.map(p=>({x:p.x,z:p.z+s.from})),label:'Rival',from:s.from}
+ return {...g,path:g.path.map(p=>({x:p.x,z:p.z+s.from})),label:'라이벌',from:s.from}
 }
 // Every rival flies the same physics as the player. Later pilots protect
 // their streak, hit more centers and spend Phase on the fastest sections.
@@ -200,7 +200,7 @@ function challenge(hard=false){
  if(!stage||stage.len!==run.end)return;
  const record=sameLevelGhost(stage,run);
  if(!record)return;
- return {...record,label:hard?'아스트라 골드':'Astra',bot:true,stage:stage.i}
+ return {...record,label:hard?'아스트라 골드':'아스트라',bot:true,stage:stage.i}
 }
 // Portable campaign snapshots. A URL fragment stays in the browser. Import
 // requires confirmation and always takes the better record for each level.

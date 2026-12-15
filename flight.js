@@ -107,7 +107,7 @@ function notice(t){
  clearTimeout(toastTimer);$('notice').textContent=t;toastTimer=setTimeout(()=>{$('notice').textContent=''},2100)
 }
 function view(p,html){resetFinger();phase=p;hud.innerHTML=html;$('notice').textContent='';keys.clear()}
-function sheet(p,body,back='home'){view(p,(back?'<div class="exit">'+circ(back,'close','Close')+'</div>':'')+'<div class="full sheet"><div class="panel">'+body+'</div></div>')}
+function sheet(p,body,back='home'){view(p,(back?'<div class="exit">'+circ(back,'close','닫기')+'</div>':'')+'<div class="full sheet"><div class="panel">'+body+'</div></div>')}
 function resetDemo(){
  demo=new Race(11119,0,null,0);demo.z=111;demo.time=.9;demo.x=.4;demo.target=0;menuTime=0;
 }
@@ -124,7 +124,7 @@ const progress=stages.map((s,i)=>Math.max(0,Math.min(3,Math.trunc(+pref.medals?.
 pref.medals=progress;
 pref.goldRuns=stages.map((s,i)=>Math.max(0,Math.floor(+pref.goldRuns?.[i])||0));
 const goldCount=r=>r.list.filter(g=>g.gold!==undefined).length;
-const goldMark=(won,total)=>'<div class="pickups '+(won===total?'all':'')+'">'+icon('power')+won+' / '+total+' gold rings</div>';
+const goldMark=(won,total)=>'<div class="pickups '+(won===total?'all':'')+'">'+icon('power')+'골드 링 '+won+' / '+total+'</div>';
 pref.scores=stages.map((s,i)=>Number(pref.scores?.[i])||0);
 function unlocked(){
  let i=progress.indexOf(0);
@@ -150,15 +150,15 @@ function home(){
  let s=stages[current()];
  menuTime=.44;demo.craft=pref.craft;
  let intro='<div class="brand"><img src="mark.svg" alt="FLINCH"><div class="strap">리프트 레이서</div></div>';
- let title=unlocked()===stages.length?'Replay finale':'레벨 비행 '+pad(s.i+1);
+ let title=unlocked()===stages.length?'피날레 다시 비행':'레벨 비행 '+pad(s.i+1);
  let upper='<div class="chrome"><div class="row travel"><button data-do="hangar" class="pill garage"><img src="'+shipImage(pref.craft)+'" alt="">격납고</button>'+btn('records','','pill','records','기록')+'</div><div class="row">'+circ('help','help','조종 방법')+circ('sound',pref.sound?'sound':'mute',pref.sound?'음소거':'사운드 켜기')+circ('settings','settings','설정')+'</div></div>';
  let foot='<div class="steps">'+btn('campaign','레벨','','flag')+btn('quick','퀵 레이스','','retry')+btn('bot','봇과 대결','','power')+'</div>';
  let deck='<div class="deck"><button class="stageTicker" data-do="campaign"><span>'+s.course.name+'</span><span>'+starIcon+starTotal()+' / '+(stages.length*3)+'</span></button>'+act('go-'+s.i,title)+foot+'</div>';
  view('home','<div class="full home">'+upper+'<div class="homebody">'+intro+'<div class="hook"><span class="aqua">파란 링</span>을 통과하세요. <i>빨간 벽</i>은 피하세요.<br>'+stages.length+'개 레벨 · '+chapters.length+'개 월드.</div>'+deck+'</div><div class="preview"><span class="tiny">리프트 레이서 &nbsp; / &nbsp; 월드 '+chapters.length+'개</span><span class="display" id="preview">'+featureName(demo)+'</span></div></div>')
 }
 function quick(){
- let picker='<div class="switcher" aria-label="Difficulty">'+modes.map((s,i)=>'<button data-do="mode'+i+'" aria-pressed="'+(pref.diff===i)+'">'+s+'</button>').join('')+'</div>';
- sheet('quick',tag('클래식 · '+total+' · '+count+' worlds')+'<h1>퀵 레이스</h1><p class="lead">한 번의 연속 비행. 최대한 멀리 가서 친구들에게 고스트 레이스를 도전하세요.</p><div class="stack">'+picker+act('run','지금 출발')+act('bot','봇과 대결','power','secondary')+'<div class="row">'+btn('sectors','Practice','flat','flag')+btn('daily','Daily','flat','calendar')+btn('home','Home')+'</div></div>')
+ let picker='<div class="switcher" aria-label="난이도">'+modes.map((s,i)=>'<button data-do="mode'+i+'" aria-pressed="'+(pref.diff===i)+'">'+s+'</button>').join('')+'</div>';
+ sheet('quick',tag('클래식 · '+total+' · 월드 '+count+'개')+'<h1>퀵 레이스</h1><p class="lead">한 번의 연속 비행. 최대한 멀리 가서 친구들에게 고스트 레이스를 도전하세요.</p><div class="stack">'+picker+act('run','지금 출발')+act('bot','봇과 대결','power','secondary')+'<div class="row">'+btn('sectors','연습','flat','flag')+btn('daily','데일리','flat','calendar')+btn('home','홈')+'</div></div>')
 }
 function campaign(){
  let p=unlocked(),s=stages[current()];
@@ -168,21 +168,21 @@ function campaign(){
     let i=q.i,locked=i>p;
     return '<button class="stage '+(i===p?'current ':'')+(locked?'locked':'')+'" data-do="brief-'+i+'" aria-label="레벨 '+(i+1)+' '+q.name+(locked?' 잠김':'')+'"><b>'+(locked?icon('lock'):i===p?icon('play'):pad(i+1))+'</b><strong>'+pad(i+1)+' · '+q.name+'</strong><small>'+km(q.len)+' · 링 '+q.n+'개</small>'+starRow(progress[i])+'</button>'
   }).join('');
-  return '<section class="region" id="world'+j+'" style="--image:url('+d.sky+'.webp);--accent:'+d.color+'"><div class="regionLabel"><span class="tiny">월드 '+pad(j+1)+' / '+pad(chapters.length)+'</span><span class="tiny">'+complete+' of '+nodes.length+' clear</span></div><h2>'+d.name+'</h2><div class="route">'+route+'</div></section>'
+  return '<section class="region" id="world'+j+'" style="--image:url('+d.sky+'.webp);--accent:'+d.color+'"><div class="regionLabel"><span class="tiny">월드 '+pad(j+1)+' / '+pad(chapters.length)+'</span><span class="tiny">'+nodes.length+'개 중 '+complete+'개 클리어</span></div><h2>'+d.name+'</h2><div class="route">'+route+'</div></section>'
  }).join('');
- view('campaign','<div class="full journey"><div class="atlasHead">'+circ('home','close','Close')+'<div><div class="tiny aqua">캠페인</div><h1>비행 경로</h1></div><button class="pill tally" data-do="hangar">'+starIcon+starTotal()+' / '+(3*stages.length)+'</button></div><div class="regions">'+groups+'</div><div class="atlasFoot">'+act('go-'+s.i,p===stages.length?'Replay finale':'레벨 비행 '+pad(s.i+1))+'</div></div>');
+ view('campaign','<div class="full journey"><div class="atlasHead">'+circ('home','close','닫기')+'<div><div class="tiny aqua">캠페인</div><h1>비행 경로</h1></div><button class="pill tally" data-do="hangar">'+starIcon+starTotal()+' / '+(3*stages.length)+'</button></div><div class="regions">'+groups+'</div><div class="atlasFoot">'+act('go-'+s.i,p===stages.length?'피날레 다시 비행':'레벨 비행 '+pad(s.i+1))+'</div></div>');
  const item=$('world'+s.chapter),list=hud.querySelector('.regions');
  list.scrollTop=Math.max(0,item.offsetTop-12)
 }
 function brief(i){
  let s=stages[i],locked=i>unlocked();
  let text=locked?'다음 루트를 열려면 레벨 '+pad(i)+'을 클리어하세요. '+stepHint(s)+'하면 보너스 별 획득.':'완주하면 별 1개. '+stepHint(s)+'하면 2개. 둘 다 벽 충돌 없이 해내면 3개.';
- sheet('brief',tag('레벨 '+pad(i+1)+' · '+s.course.name)+'<h2>'+s.name+'</h2><div class="banner" style="background-image:url('+s.course.sky+'.webp)"><img src="'+shipImage(pref.craft)+'" alt=""></div>'+starRow(progress[i])+'<p class="lead">'+text+'</p><div class="tiny">'+km(s.len)+' &nbsp; / &nbsp; '+s.n+'개 링 &nbsp; / &nbsp; '+s.life+' lives</div><div class="startSpeed">시작 속도 '+fmt(s.speed*3.6)+' km/h</div>'+(locked?'':goldMark(pref.goldRuns[i],goldCount(make(i))))+'<div class="stack">'+(locked?act('go-'+current(),'레벨 비행 '+pad(current()+1)):act('go-'+i,'레벨 비행 '+pad(i+1)))+btn('campaign','전체 레벨','flat','flag')+'</div>','campaign')
+ sheet('brief',tag('레벨 '+pad(i+1)+' · '+s.course.name)+'<h2>'+s.name+'</h2><div class="banner" style="background-image:url('+s.course.sky+'.webp)"><img src="'+shipImage(pref.craft)+'" alt=""></div>'+starRow(progress[i])+'<p class="lead">'+text+'</p><div class="tiny">'+km(s.len)+' &nbsp; / &nbsp; '+s.n+'개 링 &nbsp; / &nbsp; 목숨 '+s.life+'개</div><div class="startSpeed">시작 속도 '+fmt(s.speed*3.6)+' km/h</div>'+(locked?'':goldMark(pref.goldRuns[i],goldCount(make(i))))+'<div class="stack">'+(locked?act('go-'+current(),'레벨 비행 '+pad(current()+1)):act('go-'+i,'레벨 비행 '+pad(i+1)))+btn('campaign','전체 레벨','flat','flag')+'</div>','campaign')
 }
 function hangar(){
  const slots=fleet.map(({name,at},i)=>{
   let selected=pref.craft===i,locked=unlocked()<at;
-  return '<button class="shipPick" aria-pressed="'+selected+'" data-do="pick-'+i+'" '+(locked?'disabled':'')+'><img src="'+shipImage(i)+'" alt=""><strong class="display">'+name+'</strong><span class="tiny">'+(locked?'다음 루트를 열려면 레벨 '+at:selected?'Equipped':'Equip')+'</span></button>'
+  return '<button class="shipPick" aria-pressed="'+selected+'" data-do="pick-'+i+'" '+(locked?'disabled':'')+'><img src="'+shipImage(i)+'" alt=""><strong class="display">'+name+'</strong><span class="tiny">'+(locked?'다음 루트를 열려면 레벨 '+at:selected?'장착 중':'장착하기')+'</span></button>'
  }).join('');
  sheet('hangar',tag(starTotal()+' / '+stages.length*3+' 별')+'<h1>격납고</h1><p class="lead">기체를 선택하세요. 모든 파일럿은 동등한 조건에서 경주합니다.</p><div class="fleet">'+slots+'</div><div class="stack">'+act('go-'+current(),'레벨 비행 '+pad(current()+1),'play')+btn('campaign','전체 레벨','flat','flag')+'</div>')
 }
@@ -222,8 +222,8 @@ function missionResults(){
   note=r.golds<goldCount(r)?'갈림길마다 골드 링을 노려보세요. 추가 1,000점과 페이즈 완충.':'링 직전에 페이즈를 쓰면 연속 보너스를 더 많이 2배로 만듭니다.'
  }
  let next=r.won&&s.i+1<stages.length&&s.i+1<=unlocked()&&!invited;
- let action=next?act('go-'+(s.i+1),'Next · Level '+pad(s.i+2)):r.won&&last&&!invited?act('campaign','전체 레벨','flag'):act('again',invited?'다시 레이스':'레벨 재도전','retry');
- const links='<div class="row endlinks">'+btn('film','Replay','flat','play')+(next||r.won&&last&&!invited?btn('again','Retry','flat','retry'):'')+btn('campaign',invited?'Campaign':'Levels')+btn('home','Home')+'</div>';
+ let action=next?act('go-'+(s.i+1),'다음 · 레벨 '+pad(s.i+2)):r.won&&last&&!invited?act('campaign','전체 레벨','flag'):act('again',invited?'다시 레이스':'레벨 재도전','retry');
+ const links='<div class="row endlinks">'+btn('film','다시 보기','flat','play')+(next||r.won&&last&&!invited?btn('again','재시도','flat','retry'):'')+btn('campaign',invited?'캠페인':'레벨')+btn('home','홈')+'</div>';
  let body=tag('레벨 '+pad(s.i+1)+' · '+s.course.name)+'<h2>'+headline+'</h2><div class="award">'+starRow(n)+'</div><div class="grid">'+stat('점수',fmt(r.pts))+stat('링',r.rings+' / '+s.n)+stat(s.kind==='phase'?'페이즈':'연속',s.kind==='phase'?r.phaseUses:r.best)+'</div>'+(goldCount(r)?goldMark(r.golds,goldCount(r)):'')+'<div class="resultnote">'+note+'</div><div class="stack">'+action+(wonSilver?act('goldDuel','아스트라 골드 · '+fmt(goldRun.score),'power','secondary'):recordRace?act('challenge','아스트라와 레이스 · '+fmt(benchmark.score),'power','secondary'):'')+act('share','내 고스트 공유','share','secondary')+links+'</div>';
  sheet('result',body)
 }
@@ -250,7 +250,7 @@ addEventListener('hashchange',()=>{
 });
 function transfer(){
  const link=location.origin+location.pathname+'#save='+Rift.Campaign.pack(pref);
- sheet('transfer',tag('기기 전환')+'<h2>진행 상황 가져가기</h2><p class="lead">Open this link on your other device to bring your levels, stars, ships and best campaign scores with you. Create a new link after your next run.</p><input aria-label="진행 링크" id="link" readonly value="'+link+'"><div class="stack">'+act('copySave','진행 링크 복사','copy')+(navigator.share?act('shareSave','다른 기기로 공유','share','secondary'):'')+btn('settings','설정으로 돌아가기')+'</div>','settings')
+ sheet('transfer',tag('기기 전환')+'<h2>진행 상황 가져가기</h2><p class="lead">다른 기기에서 이 링크를 열면 레벨, 별, 기체, 캠페인 최고 점수를 그대로 가져올 수 있습니다. 다음 비행이 끝나면 새 링크를 만드세요.</p><input aria-label="진행 링크" id="link" readonly value="'+link+'"><div class="stack">'+act('copySave','진행 링크 복사','copy')+(navigator.share?act('shareSave','다른 기기로 공유','share','secondary'):'')+btn('settings','설정으로 돌아가기')+'</div>','settings')
 }
 function receive(){
  const stars=incoming.medals.reduce((a,b)=>a+b,0);
@@ -273,11 +273,11 @@ function stat(a,b){return '<div><div class="tiny">'+a+'</div><div class="number"
 function records(){
  const collected=pref.goldRuns.reduce((a,b)=>a+b,0);
  const total=stages.reduce((n,s)=>n+goldCount(make(s.i)),0);
- sheet('records',tag('로컬 비행 기록')+'<h1>Records</h1>'+goldMark(collected,total)+'<div class="grid">'+stat('Farthest',km(pref.far))+stat('Streak',pref.combo)+stat('Finishes',pref.clears)+'</div>'+modes.map((m,i)=>'<div class="toggle"><span>'+m+'</span><b class="aqua">'+fmt(pref.best[i])+' PTS</b></div>').join('')+'<p class="lead">'+pref.races+' runs saved on this device.</p>'+act('run','지금 출발'))
+ sheet('records',tag('로컬 비행 기록')+'<h1>기록</h1>'+goldMark(collected,total)+'<div class="grid">'+stat('최장 거리',km(pref.far))+stat('최고 연속',pref.combo)+stat('완주',pref.clears)+'</div>'+modes.map((m,i)=>'<div class="toggle"><span>'+m+'</span><b class="aqua">'+fmt(pref.best[i])+' 점</b></div>').join('')+'<p class="lead">이 기기에 저장된 비행 '+pref.races+'회</p>'+act('run','지금 출발'))
 }
 function sectors(){
  const locked=i=>i>pref.open;
- sheet('sectors',tag('훈련 루트')+'<h1>월드</h1><p class="lead">퀵 레이스에서 월드에 도달하거나 첫 캠페인 레벨을 클리어하면 거기서 시작할 수 있습니다. 기록과 고스트 공유는 첫 월드에서 시작하세요.</p>'+worlds.map((t,i)=>'<button data-do="sector'+i+'" class="course" style="--bgimg:url('+skies[i]+'.webp)" '+(locked(i)?'disabled':'')+'><span><b>'+pad(i+1)+' &nbsp; '+(i*distance/1000)+' km</b><strong class="display">'+t+'</strong></span>'+icon(locked(i)?'lock':'play')+'</button>').join('')+'<div class="row">'+btn('campaign','Levels','flat','flag')+btn('quick','Back')+'</div>')
+ sheet('sectors',tag('훈련 루트')+'<h1>월드</h1><p class="lead">퀵 레이스에서 월드에 도달하거나 첫 캠페인 레벨을 클리어하면 거기서 시작할 수 있습니다. 기록과 고스트 공유는 첫 월드에서 시작하세요.</p>'+worlds.map((t,i)=>'<button data-do="sector'+i+'" class="course" style="--bgimg:url('+skies[i]+'.webp)" '+(locked(i)?'disabled':'')+'><span><b>'+pad(i+1)+' &nbsp; '+(i*distance/1000)+' km</b><strong class="display">'+t+'</strong></span>'+icon(locked(i)?'lock':'play')+'</button>').join('')+'<div class="row">'+btn('campaign','레벨','flat','flag')+btn('quick','뒤로')+'</div>')
 }
 function daily(){
  let k=today()%count;
@@ -290,7 +290,7 @@ function duel(){
    demo=make(guestIndex,guest);demo.ghost=null;demo.z+=117;demo.time=.78;demo.craft=finalInvite?3:pref.craft;
  }
  if(!pref.motion)renderer.frame(demo,true,true);
- const bestLine=guest&&finalInvite?'레벨 '+pad(guestIndex+1)+' · '+stages[guestIndex].course.name+(expert?' · 5 gold rings':astra?' · AI replay':' · 최종 라이벌'):(guest?'레벨 '+pad(guestIndex+1)+' · '+stages[guestIndex].course.name:modes[ghost.difficulty])+' · '+name+' flew '+fmt(ghost.end-(guest?ghost.from:0))+' m.';
+ const bestLine=guest&&finalInvite?'레벨 '+pad(guestIndex+1)+' · '+stages[guestIndex].course.name+(expert?' · 골드 링 5개':astra?' · AI 리플레이':' · 최종 라이벌'):(guest?'레벨 '+pad(guestIndex+1)+' · '+stages[guestIndex].course.name:modes[ghost.difficulty])+' · '+name+'의 비행 · '+fmt(ghost.end-(guest?ghost.from:0))+' m';
  view('duel','<div class="full home duel"><div class="chrome">'+btn('home','솔로 비행','pill','play')+btn('campaign','레벨','pill','flag')+'</div><div class="homebody"><div class="brand"><img src="mark.svg" alt="FLINCH"><div class="strap">리프트 레이서</div></div><div class="duel-details"><h1>목표 <span class="aqua">'+fmt(ghost.score)+'</span></h1><div class="brief">'+bestLine+'</div><div class="hook">'+(expert&&guest?'<strong class="sun">골드 링</strong>을 잡으세요. 페이즈로 2배 점수.':'<span class="aqua">파란 링</span>을 통과하세요. <i>빨간 벽</i>은 피하세요.')+'<br><span id="steerText">'+instructions()+'</span></div></div><div class="deck">'+act('ghost',guest&&finalInvite?name+'와 레이스':'고스트와 레이스')+'</div></div></div>')
 }
 function start(which,sector=0,replay=false){
@@ -324,18 +324,18 @@ function paintHUD(){
  if($('hull').dataset.lives!=r.hull){$('hull').dataset.lives=r.hull;$('hull').innerHTML=Array.from({length:r.maxHull},(_,i)=>'<span class="'+(i<r.hull?'on'+(r.hull===1?' danger':''):'')+'"></span>').join('')}
  set('speed',Math.round(r.velocity*3.6));set('streak',r.combo>1?r.combo+' 연속 · ×'+Math.min(5,1+Math.floor(r.combo/4)):'속도');
  const ready=r.charge===3,boost=r.warp>0,mode=boost?'active':ready?'ready':'';
- set('charge',boost?'페이즈 '+r.warp.toFixed(1)+' s':ready?phone()?'Tap to phase':'페이즈 · 스페이스':'페이즈 '+r.charge+' / 3');
- $('power').className='파워 '+mode;
+ set('charge',boost?'페이즈 '+r.warp.toFixed(1)+' s':ready?phone()?'탭해서 페이즈':'페이즈 · 스페이스':'페이즈 '+r.charge+' / 3');
+ $('power').className='power '+mode;
  $('power').setAttribute('aria-disabled', String(!ready||boost));
  if($('cells').dataset.n!=r.charge){$('cells').dataset.n=r.charge;$('cells').innerHTML=[0,1,2].map(j=>'<i class="'+(j<r.charge?'charged':'')+'"></i>').join('')}
  let message=intro>0?'<span class="aqua">'+(r.time>0?'계속하기':s?s.name:'준비')+'</span><small>'+(type==='invitation'?fmt(r.ghost.score)+' 점 격파':s&&s.i>0?stepHint(s):instructionLine())+'</small>':r.newSector>0?'<span class="aqua">'+worlds[k]+'</span><small>목숨 +1 · +1,000</small>':headUntil>r.time?why:'';
  let key=message;if($('stamp').dataset.content!==key){$('stamp').innerHTML=message;$('stamp').dataset.content=key}
- let hint=r.time<2.5?steerHint():r.time<4.62?'Blue rings score. Red walls hurt.':ready&&r.time<9?(phone()?'Tap Phase to smash through walls':'스페이스로 벽 돌파'):r.time<6.3&&r.charge?'링 3개로 페이즈 충전':'';
+ let hint=r.time<2.5?steerHint():r.time<4.62?'파란 링은 점수, 빨간 벽은 충돌':ready&&r.time<9?(phone()?'Tap Phase to smash through walls':'스페이스로 벽 돌파'):r.time<6.3&&r.charge?'링 3개로 페이즈 충전':'';
  if(type==='invitation')hint=r.time<3.6?steerHint():'';
- else if(s&&s.i>0)hint=r.time<3.6?stepHint(s):ready&&s.kind==='phase'?(phone()?'Tap Phase now':'스페이스로 페이즈 발동'):'';
+ else if(s&&s.i>0)hint=r.time<3.6?stepHint(s):ready&&s.kind==='phase'?(phone()?'지금 탭해 페이즈':'스페이스로 페이즈 발동'):'';
  if(intro<=0&&r.time<2.65&&!helm.finger?.drag)hint=steerHint();
  if(ready&&r.time>=3.6&&r.time<8.2&&(r.phaseUses===0||s?.kind==='rival'||type==='invitation')){
-   hint=phone()?'Tap Phase for 2× ring points':'스페이스로 링 점수 2배';
+   hint=phone()?'탭해서 링 점수 2배':'스페이스로 링 점수 2배';
  }
  if(boost&&s)hint='페이즈 · 2배 점수';
  if(r.splits){
@@ -356,7 +356,7 @@ function message(e){
 }
 function pause(){
  if(phase!=='fly')return;
- stop();sheet('pause',tag(featureName(race)+' · '+km(courseDist(race)))+'<h1>Paused</h1><p class="lead">'+instructions()+' Fly through blue rings. Use Phase to pass through walls.</p><div class="stack">'+act('resume','Resume')+btn('again','Restart','flat','retry')+btn('home','메뉴로 나가기')+'</div>','resume')
+ stop();sheet('pause',tag(featureName(race)+' · '+km(courseDist(race)))+'<h1>일시정지</h1><p class="lead">'+instructions()+' 파란 링을 통과하세요. 페이즈로 벽을 뚫을 수 있습니다.</p><div class="stack">'+act('resume','계속하기')+btn('again','처음부터','flat','retry')+btn('home','메뉴로 나가기')+'</div>','resume')
 }
 function finishRace(){
  let r=race;
@@ -376,15 +376,15 @@ function results(){
  let headline=g?beats?'라이벌 격파':r.pts===g.score?'동률':'고스트 승리':r.won?'탈출 성공':best?'새 기록':'비행 종료';
  let note=g?'라이벌 점수 &nbsp; '+fmt(g.score):r.won?'전체 '+count+' 월드 클리어':r.practice?'연습 비행':modes[r.difficulty]+' · '+worlds[r.sector];
  let body=tag(note)+'<h2>'+headline+'</h2><div class="big aqua">'+fmt(r.pts)+'</div><div class="grid">'+stat('거리',km(r.z))+stat('링',r.rings)+stat('연속',r.best)+'</div><div class="tiny">'+r.time.toFixed(1)+' s &nbsp; · &nbsp; '+Math.round(r.velocity*3.6)+' km/h &nbsp; · &nbsp; '+r.near+' 회 근접 통과</div>';
- body+='<p class="lead">'+(beats?'You beat the ghost. Send your own flight to a friend.':r.won?'You cleared the final gate. Send your ghost to the next pilot.':r.rings<3?'Aim the nose through the blue opening. Stay clear of red barriers.':'링 3개를 통과해 페이즈를 발동하면 벽을 뚫을 수 있습니다.')+'</p>';
- body+='<div class="stack">'+act('again','다시 레이스','retry')+(!r.practice?act('share','내 고스트 공유','share','secondary'):'')+'<div class="row endlinks">'+btn('film','Replay','flat','play')+btn('sectors','Worlds','flat','flag')+btn('home','Home')+'</div></div>';
+ body+='<p class="lead">'+(beats?'고스트를 이겼습니다. 친구에게 당신의 비행을 보내 보세요.':r.won?'마지막 게이트를 통과했습니다. 다음 파일럿에게 고스트를 보내 보세요.':r.rings<3?'파란 구멍 한가운데로 기수를 향하세요. 빨간 장벽은 피하세요.':'링 3개를 통과해 페이즈를 발동하면 벽을 뚫을 수 있습니다.')+'</p>';
+ body+='<div class="stack">'+act('again','다시 레이스','retry')+(!r.practice?act('share','내 고스트 공유','share','secondary'):'')+'<div class="row endlinks">'+btn('film','다시 보기','flat','play')+btn('sectors','월드','flat','flag')+btn('home','홈')+'</div></div>';
  sheet('result',body)
 }
 function share(){
  const link=location.origin+location.pathname+'?'+(race.mission?'level='+(race.mission.i+1)+'&':'')+'race='+encode(race);
  const post='FLINCH에서 '+fmt(race.pts)+'점을 냈어요'+(race.mission?' · 레벨 '+(race.mission.i+1):'')+' · 비행 거리 '+km(courseDist(race))+'. 이길 수 있겠어요? 이 링크를 열면 제 고스트와 같은 코스에서 달립니다.';
  const url='https://x.com/intent/tweet?text='+encodeURIComponent(post)+'&url='+encodeURIComponent(link);
- sheet('share',tag((race.mission?'레벨 '+pad(race.mission.i+1):modes[race.difficulty])+' · '+fmt(race.pts)+' 점')+'<h1>내 고스트와 레이스</h1><p class="lead">이 링크를 연 누구나 같은 코스에서 당신의 비행과 레이스할 수 있습니다.</p><input aria-label="Flight link" id="link" value="'+link+'" readonly><div class="stack">'+act('copy','레이스 링크 복사','copy')+'<a class="action secondary" href="'+url+'" rel="noopener noreferrer" target="_blank">X에 글 쓰기 ↗</a>'+act('film','다시 보기 · 저장','play','secondary')+'<div class="row">'+(navigator.share?btn('native','Share','flat','share'):'')+btn('results','점수로 돌아가기')+'</div></div>','results')
+ sheet('share',tag((race.mission?'레벨 '+pad(race.mission.i+1):modes[race.difficulty])+' · '+fmt(race.pts)+' 점')+'<h1>내 고스트와 레이스</h1><p class="lead">이 링크를 연 누구나 같은 코스에서 당신의 비행과 레이스할 수 있습니다.</p><input aria-label="비행 링크" id="link" value="'+link+'" readonly><div class="stack">'+act('copy','레이스 링크 복사','copy')+'<a class="action secondary" href="'+url+'" rel="noopener noreferrer" target="_blank">X에 글 쓰기 ↗</a>'+act('film','다시 보기 · 저장','play','secondary')+'<div class="row">'+(navigator.share?btn('native','공유','flat','share'):'')+btn('results','점수로 돌아가기')+'</div></div>','results')
 }
 function toggleCamera(){
  if(phase==='theater'){if(!film.recording)film.switch();return}
@@ -397,10 +397,10 @@ function cinema(){
 }
 async function copy(native,progressLink=false){
  let input=$('link'),url=input.value;
- try{if(native)await navigator.share(progressLink?{title:'FLINCH · My progress',url:input.value}:{title:'FLINCH',text:'I made it '+km(courseDist(race))+' in FLINCH and scored '+fmt(race.pts)+'. Race my ghost!',url});else{await navigator.clipboard.writeText(url);notice(progressLink?'Progress link copied':'레이스 링크 복사됨')}}catch(e){if(e.name==='AbortError')return;input.focus();input.select();try{if(document.execCommand('copy'))return notice('레이스 링크 복사됨')}catch{}notice('링크를 선택해 복사하세요')}
+ try{if(native)await navigator.share(progressLink?{title:'FLINCH · 내 진행 상황',url:input.value}:{title:'FLINCH',text:'FLINCH에서 '+km(courseDist(race))+'를 날아 '+fmt(race.pts)+'점을 냈어요. 내 고스트와 레이스해 보세요!',url});else{await navigator.clipboard.writeText(url);notice(progressLink?'진행 링크 복사됨':'레이스 링크 복사됨')}}catch(e){if(e.name==='AbortError')return;input.focus();input.select();try{if(document.execCommand('copy'))return notice('레이스 링크 복사됨')}catch{}notice('링크를 선택해 복사하세요')}
 }
 const actions={sensitivity(){pref.sensitivity=pref.sensitivity===1?1.32:pref.sensitivity===1.32?.77:1;save();settings()},campaign,transfer,mergeSave,goldDuel(){location.assign('?gold')},copySave:()=>copy(false,true),shareSave:()=>copy(true,true),challenge(){location.assign('?astra')},quick,hangar,camera:toggleCamera,film:cinema,bot(){guest=null;ghost=Rift.rival();duel()},home,settings,help,records,sectors,daily,pause,share,results,resume:()=>prepare(true),run:()=>start('run'),dailyGo:()=>start('daily'),ghost:()=>guest?launch(guestIndex,guest):start('ghost'),again:()=>race.mission?launch(race.mission.i,type==='invitation'?guest:null):start(type,practicing,true),native:()=>copy(true),copy:()=>copy(false),
- phase(){if(!race.activate()&&race.warp<=0)notice('Charge Phase with 3 blue rings or 1 gold')},
+ phase(){if(!race.activate()&&race.warp<=0)notice('파란 링 3개나 골드 링 1개로 페이즈를 충전하세요')},
  sound(){pref.sound=!pref.sound;save();home();if(pref.sound)synth.click()},
  async full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();settings()}catch{notice('여기서는 전체 화면을 쓸 수 없습니다')}},
  reload(){location.reload()}

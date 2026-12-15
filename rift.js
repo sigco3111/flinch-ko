@@ -6,7 +6,7 @@ const clamp=(v,l=0,h=1)=>max(l,min(h,v)),mix=(a,b,x)=>a+x*(b-a),soft=x=>clamp(x)
 function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
 const levels=globalThis.Flights;
 const skies=levels.map(l=>l.sky),worlds=levels.map(l=>l.name),mood=levels.map(l=>l.color);
-const modes=['Sprint','Inferno','Singularity'],ring='#58fff7',bad='#ff3015',gold='#ffd75b';
+const modes=['스프린트','인페르노','싱귤래리티'],ring='#58fff7',bad='#ff3015',gold='#ffd75b';
 const distance=3000,finish=distance*levels.length,tick=.15;
 const codec='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const today=()=>Number(new Date().toISOString().slice(0,10).replaceAll('-',''));
@@ -102,20 +102,20 @@ class Race {
        }else{
          if(!boost)this.charge=min(3,this.charge+1);
          if(!center&&offset>g.rad-.74&&!boost){this.near++;this.slow=.156}
-         this.event('pass',center?'BULLSEYE':this.slow?'아슬아슬':'CLEAN',bonus,this.x/8)
+         this.event('pass',center?'정중앙':this.slow?'아슬아슬':'클린',bonus,this.x/8)
        }
        this.pts+=bonus;
      }else if(wall){
-       if(boost){this.pts+=350;this.pulse=.68;this.event('shatter','SHATTER',350)}
+       if(boost){this.pts+=350;this.pulse=.68;this.event('shatter','벽 돌파',350)}
        else {this.hull--;this.hit=.61;this.slow=.216;this.combo=0;this.event('hit','기체 피격');if(!this.hull)this.over=true}
-     }else{this.combo=0;if(g.choice){this.pts+=50;this.event('pass','BYPASS',50)}}
+     }else{this.combo=0;if(g.choice){this.pts+=50;this.event('pass','우회 통과',50)}}
      this.i++;
    }
    if(this.mission){
-     if(this.z>=this.mission.end&&!this.over){this.won=this.over=true;this.pts+=this.hull*150;this.event('win','CLEARED',150*this.hull)}
+     if(this.z>=this.mission.end&&!this.over){this.won=this.over=true;this.pts+=this.hull*150;this.event('win','클리어',150*this.hull)}
      return
    }
-   if(this.z>=finish){this.won=this.over=true;this.pts+=500*this.hull;this.pts+=round(max(0,90-this.time)*50);this.event('win','ESCAPED',500*this.hull)}
+   if(this.z>=finish){this.won=this.over=true;this.pts+=500*this.hull;this.pts+=round(max(0,90-this.time)*50);this.event('win','탈출 성공',500*this.hull)}
    else if(floor(this.z/distance)!==this.sector){
     this.sector++;this.port=.95;this.hull=min(this.maxHull,this.hull+1);this.pts+=1000;this.newSector=1.4;
     this.event('portal',worlds[this.sector],1000);

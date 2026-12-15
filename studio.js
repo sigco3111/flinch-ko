@@ -49,16 +49,16 @@ class Reel{
   this.pause.textContent=on?'일시정지':'재생';
   if(on&&this.position>=this.end)this.position=0;
  }
- switch(){this.pov=!this.pov;this.cam.textContent=this.pov?'추적':'Cockpit';this.render(this.position)}
+ switch(){this.pov=!this.pov;this.cam.textContent=this.pov?'추적':'조종석';this.render(this.position)}
  open(host,renderer,exit,notify,calm){
   this.display=renderer;this.calm=calm;this.quit=exit;this.notify=notify;
   let codec=type();
-  host.innerHTML='<section class="theater"><div class="film-head"><button id="back">‹ 점수</button><span id="film-pts"></span><button id="film-cam">조종석</button></div><div class="film-base"><div class="film-line"><button id="film-play">일시정지</button><input type="range" min="0" max="'+this.end+'" step=".001" value="0" aria-label="Replay time" id="timeline"><span id="clock"></span></div><div class="film-tools"><button id="photo">사진 저장</button><button id="slow">1× 속도</button>'+(codec?'<button id="clip">8초 클립 저장</button>':'')+'</div></div></section>';
+  host.innerHTML='<section class="theater"><div class="film-head"><button id="back">‹ 점수</button><span id="film-pts"></span><button id="film-cam">조종석</button></div><div class="film-base"><div class="film-line"><button id="film-play">일시정지</button><input type="range" min="0" max="'+this.end+'" step=".001" value="0" aria-label="다시 보기 시간" id="timeline"><span id="clock"></span></div><div class="film-tools"><button id="photo">사진 저장</button><button id="slow">1× 속도</button>'+(codec?'<button id="clip">8초 클립 저장</button>':'')+'</div></div></section>';
   const get=id=>host.querySelector('#'+id);
   Object.assign(this,{bar:get('timeline'),counter:get('clock'),pts:get('film-pts'),pause:get('film-play'),cam:get('film-cam'),panel:get('back'),clip:get('clip'),live:true,rate:1,recording:false});
   this.panel.onclick=()=>this.close();
   this.pause.onclick=()=>this.play(!this.playing);
-  this.cam.textContent=this.pov?'추적':'Cockpit';
+  this.cam.textContent=this.pov?'추적':'조종석';
   this.cam.onclick=()=>this.switch();
   this.bar.oninput=()=>{this.play(false);this.render(+this.bar.value)};
   get('photo').onclick=()=>this.photo();
@@ -106,13 +106,13 @@ class Reel{
    c.shadowBlur=.01*K;c.shadowColor='#010718';c.fillText(val,x,y,w*.64)
   };
   const aqua='#6cfff5',edge=K*.052;
-  text('FLINCH',edge,edge+K*.047,.064);text('R I F T   R A C E R',edge,edge+.081*K,.0175,aqua);
+  text('FLINCH',edge,edge+K*.047,.064);text('리프트 레이서',edge,edge+.081*K,.0175,aqua);
   text((r.course?.name||Rift.worlds[r.sector]).toUpperCase(),w-edge,edge+.029*K,.03,'#fff','right');
   text(round(r.velocity*3.6)+' KM/H',w-edge,edge+.068*K,.028,aqua,'right');
   text(photo?'내 고스트를 이겨봐':r.warp?'페이즈 시프트':r.combo+'×  연속',edge,h-edge-K*.095,.026,aqua);
   text(fmt(photo?this.race.pts:r.pts),edge,h-edge,.088);
   text(photo?(this.race.z/1000).toFixed(2)+' KM':(r.z/1000).toFixed(2)+' KM',w-edge,h-edge-K*.052,.039,'#fff','right');
-  text('BIGAL1486.GITHUB.IO/FLINCH',w-edge,h-edge,.0215,aqua,'right');
+  text('SIGCO3111.GITHUB.IO/FLINCH-KO',w-edge,h-edge,.0215,aqua,'right');
   c.restore()
  }
  photo(){

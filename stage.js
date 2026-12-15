@@ -3,11 +3,11 @@
 const {sin,cos,PI,min,max,abs,sqrt,exp,pow}=Math, TAU=2*PI;
 const sat=x=>max(0,min(x,1)),mix=(a,b,t)=>a+(b-a)*t, smooth=x=>sat(x)**2*(3-2*sat(x));
 const palette=['#ffae62','#ff588a','#51faff','#ba97ff'];
-const names=['Fastball','벤드 잇','하이 바운스','헤비 스핀','골드 러시','Redline','나이트 드리프트','롱 홀','불릿 트레인','Overdrive','Puffer','Orca','Angler','에잇 암즈','그레이트 화이트','Meteor','Satellite','퍼스트 콘택트','Meltdown','파이널 덕','슈거 크래시'];
+const names=['패스트볼','벤드 잇','하이 바운스','헤비 스핀','골드 러시','레드라인','나이트 드리프트','롱 홀','불릿 트레인','오버드라이브','복어','범고래','아귀','에잇 암즈','그레이트 화이트','유성','위성','퍼스트 콘택트','멜트다운','파이널 덕','슈거 크래시'];
 const places=['애프터 아워즈','네온 마일','디 어비스','제로 그래비티'],worlds=['stadium','tokyo','sea','space','hero'];
 const arena=id=>Math.min(3,Math.floor(id/5));
 const score=ms=>ms>0&&ms<=500?1002-ms*2:0;
-const grade=ms=>ms<=0?'IMPACT':ms>500?'너무 일러요':ms<=50?'아이스 콜드':ms<=100?'PERFECT':ms<=200?'GREAT':'SAFE';
+const grade=ms=>ms<=0?'충돌':ms>500?'너무 일러요':ms<=50?'아이스 콜드':ms<=100?'완벽':ms<=200?'훌륭':'안전';
 function rand(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function halo(c,x,y,r,color,alpha=1,flat=1){
   if(r<1||alpha<=.001)return;

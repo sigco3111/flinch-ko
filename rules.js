@@ -3,7 +3,7 @@
 const {score,rand,arena}=FX;
 const day=()=>new Date().toISOString().slice(0,10),dateSeed=()=>+day().replaceAll('-','');
 const points=arr=>arr.reduce((s,x)=>s+score(x),0);
-const modes={rush:'Quick play',daily:'Daily five',story:'Campaign',endless:'Endless',duel:'Duel',gauntlet:'Gauntlet'};
+const modes={rush:'퀵 플레이',daily:'데일리 5라운드',story:'캠페인',endless:'엔들리스',duel:'듀얼',gauntlet:'건틀릿'};
 const records={v:3,world:[null,null,null,null],rush:0,daily:0,date:'',endless:0,gauntlet:0,fast:0,dodges:0,runs:0,clean:0,duels:0,perfect:0,sound:true,music:true,shake:true,vibrate:true};
 const badgeList=[
  ['퍼스트 무브','첫 회피 성공',s=>s.dodges>0],

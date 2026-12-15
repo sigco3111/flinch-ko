@@ -53,10 +53,10 @@ function resize(){
 function toast(msg){$('toast').textContent=msg;clearTimeout(timeout);timeout=setTimeout(()=>$('toast').textContent='',2500)}
 function set(view,html){
   screen=view;painted=false;ui.innerHTML=html;ui.scrollTop=0;
-  if(!['ready','flying','response'].includes(screen)){$('toast').textContent='';document.title='FLINCH • How close can you get?'}
+  if(!['ready','flying','response'].includes(screen)){$('toast').textContent='';document.title='FLINCH • 얼마나 아슬아슬하게 피할 수 있나요?'}
 }
 function sheet(view,body,back='home'){
-  set(view,(back?'<div class="exit">'+circle(back,'close','Close')+'</div>':'')+'<div class="view sheet"><section class="panel">'+body+'</section></div>');
+  set(view,(back?'<div class="exit">'+circle(back,'close','닫기')+'</div>':'')+'<div class="view sheet"><section class="panel">'+body+'</section></div>');
 }
 function home(){
   seq++;run=null;round=null;sound.clear();inside=false;
@@ -79,11 +79,11 @@ function campaign(){
     let lock=i>progress,s=stats.world[i];
     body+='<button class="battle '+(i===progress?'chosen':'')+'" style="--image:url('+path(worlds[i])+')" data-act="world-'+i+'" '+(lock?'disabled':'')+'><span class="name"><span class="micro">0'+(i+1)+' &nbsp; '+(lock?'잠김':s?fmt(s.total)+' 점':'목숨 3개')+'</span><span class="title">'+name+'</span></span><img class="boss" alt="" src="'+path(i*5+4)+'">'+(lock?icon('lock'):s?stars(s.stars):icon('play'))+'</button>';
   });
-  body+='<button class="battle" style="--image:url('+path('hero')+')" data-act="gauntlet" '+(!complete?'disabled':'')+'><span class="name"><span class="micro">'+(complete?'최고 '+stats.gauntlet+' / 21':'4개 아레나 모두 클리어')+'</span><span class="title">Gauntlet</span></span>'+icon(complete?'flash':'lock')+'</button><div class="micro" style="margin-top:16px">4,000점, 노미스로 별 3개 획득</div>';
+  body+='<button class="battle" style="--image:url('+path('hero')+')" data-act="gauntlet" '+(!complete?'disabled':'')+'><span class="name"><span class="micro">'+(complete?'최고 '+stats.gauntlet+' / 21':'4개 아레나 모두 클리어')+'</span><span class="title">건틀릿</span></span>'+icon(complete?'flash':'lock')+'</button><div class="micro" style="margin-top:16px">4,000점, 노미스로 별 3개 획득</div>';
   sheet('map',body);
 }
 function info(mode){
-  let d=mode==='daily',g=mode==='gauntlet',title=g?'One life':d?'데일리 5라운드':'Endless',sub=d?'모두 같은 5라운드 · 00:00 UTC에 초기화':g?'최종 도전':'Survival';
+  let d=mode==='daily',g=mode==='gauntlet',title=g?'목숨 하나':d?'데일리 5라운드':'엔들리스',sub=d?'모두 같은 5라운드 · 00:00 UTC에 초기화':g?'최종 도전':'서바이벌';
   let best=d?(stats.date===dateSeed()?stats.daily:0):stats[mode];
   sheet('info','<div class="eyebrow">'+icon(d?'calendar':g?'flash':'endless')+sub+'</div><h1>'+title+'</h1><p class="lead">'+(g?'21개 조우를 순서대로 상대하세요. 한 번 놓치면 끝납니다.':d?'5개를 모두 피하고 점수를 공유하세요. 오늘의 최고 기록이 반영됩니다.':'목숨 3개. 회피할 때마다 최고 속도에 가까워집니다. 얼마나 오래 버틸 수 있나요?')+'</p><p class="green">충돌까지 마지막 500ms에 탭하세요.</p><div class="block micro">최고 &nbsp; '+fmt(best)+(d?' 점':' 회피')+'</div>'+btn('start-'+mode,(g?'건틀릿':title)+' 플레이','major','play'),g?'map':'home');
 }
@@ -106,9 +106,9 @@ function next(){
   stage.r.prep(worlds[arena(round.id)]);stage.r.prep(round.id);
   let head=run.mode==='endless'?'회피 '+(run.dodges+1):modes[run.mode]+' &nbsp; '+(run.index+1)+' / '+run.list.length;
   let life=run.hearts?'<div class="hearts">'+Array.from({length:run.mode==='gauntlet'?1:3},(_,i)=>'<span class="'+(run.hearts<=i?'lost':'')+'">'+icon('heart')+'</span>').join('')+'</div>':'';
-  let label=run.mode==='story'&&run.index===4?'Boss':run.attempt?'Ready':'준비';
-  let hint=run.mode==='duel'?'라이벌 '+(score(run.ghost.results[run.index])?run.ghost.results[run.index]+' ms':'miss'):'Impact';
-  set('ready','<div id="field" class="view field" role="button" tabindex="0" aria-label="Tap in the last 500 milliseconds before impact"><div class="hud"><div class="hud-left"><div class="caps">'+head+'</div><div class="title">'+names[round.id]+(run.mode==='story'&&run.index===4?'<em>BOSS</em>':'')+'</div>'+life+'</div><div class="hud-right"><div><div class="micro">점수</div><b id="value" class="score">'+fmt(run.total)+'</b></div>'+circle('pause','pause','Pause')+'</div></div><div class="ready title" id="ready">'+label+'</div><div class="gauge" id="gauge"><div class="call" id="call">Tap in the last 500 ms</div><div><span class="digits" id="digits">'+round.dur+'</span><span class="unit">ms</span></div><div class="meter"><b></b><i style="width:'+(50000/round.dur)+'%"></i><b class="remain" id="remain" style="transform:scaleX(0)"></b></div><div class="labels"><span class="green">탭 존</span><span>'+hint+'</span></div></div></div>');
+  let label=run.mode==='story'&&run.index===4?'보스':run.attempt?'준비됨':'준비';
+  let hint=run.mode==='duel'?'라이벌 '+(score(run.ghost.results[run.index])?run.ghost.results[run.index]+' ms':'실패'):'충돌';
+  set('ready','<div id="field" class="view field" role="button" tabindex="0" aria-label="충돌까지 마지막 500밀리초에 탭하세요"><div class="hud"><div class="hud-left"><div class="caps">'+head+'</div><div class="title">'+names[round.id]+(run.mode==='story'&&run.index===4?'<em>보스</em>':'')+'</div>'+life+'</div><div class="hud-right"><div><div class="micro">점수</div><b id="value" class="score">'+fmt(run.total)+'</b></div>'+circle('pause','pause','일시정지')+'</div></div><div class="ready title" id="ready">'+label+'</div><div class="gauge" id="gauge"><div class="call" id="call">마지막 500ms에 탭하세요</div><div><span class="digits" id="digits">'+round.dur+'</span><span class="unit">ms</span></div><div class="meter"><b></b><i style="width:'+(50000/round.dur)+'%"></i><b class="remain" id="remain" style="transform:scaleX(0)"></b></div><div class="labels"><span class="green">탭 존</span><span>'+hint+'</span></div></div></div>');
   entered=performance.now();start=entered+(run.attempt?745:1360);document.title=names[round.id]+' • FLINCH';
 }
 function launch(t){
@@ -119,10 +119,10 @@ function resolve(ms){
   res=run.resolve(ms);screen='response';at=performance.now();elapsed=round.dur-ms;
   sound.result(res.ok,ms,round.sign);
   let word=grade(ms),info=res.ok?'+'+fmt(res.earned)+' 점':ms>500?'초록을 기다리세요':'0이 되기 전에 탭';
-  if(res.retry)info+=' · '+run.hearts+(run.hearts===1?' life':' 목숨')+' 남음';
+  if(res.retry)info+=' · '+run.hearts+' 목숨 남음';
   if(run.mode==='duel'){
-    let dif=run.total-points(ghost.results.slice(0,run.index));info+=' · '+(dif>0?'Ahead by '+dif:dif<0?'Behind by '+(-dif):'Tied');
-  }else if(res.ok&&run.streak>1)info+=' · '+run.streak+' streak';
+    let dif=run.total-points(ghost.results.slice(0,run.index));info+=' · '+(dif>0?dif+'점 앞섬':dif<0?(-dif)+'점 뒤짐':'동률');
+  }else if(res.ok&&run.streak>1)info+=' · '+'연속 '+run.streak;
   $('field').classList.remove('go');$('value').textContent=fmt(run.total);$('gauge').remove();
   $('field').insertAdjacentHTML('beforeend','<div aria-live="polite" class="result"><strong class="'+(res.ok?'green':'coral')+'">'+word+'</strong><div class="display">'+(ms?ms+' ms':'0 ms')+'</div><div class="delta">'+info+'</div></div>');
 }
@@ -135,7 +135,7 @@ function tap(t){
 function pause(){
   if(!['ready','flying','response'].includes(screen))return;
   pausedFrom=screen;sound.clear();
-  sheet('paused','<div class="eyebrow">'+modes[run.mode]+'</div><h1>Paused</h1><p class="lead">'+(pausedFrom==='response'?'탭이 저장되었습니다.':'이 라운드를 다시 시작합니다.')+'</p>'+btn('resume','Resume','major','play')+'<div class="row">'+btn('again','Restart','plain','rotate')+btn('home','런 종료')+'</div>','resume');
+  sheet('paused','<div class="eyebrow">'+modes[run.mode]+'</div><h1>일시정지</h1><p class="lead">'+(pausedFrom==='response'?'탭이 저장되었습니다.':'이 라운드를 다시 시작합니다.')+'</p>'+btn('resume','계속하기','major','play')+'<div class="row">'+btn('again','재시작','plain','rotate')+btn('home','런 종료')+'</div>','resume');
 }
 function resume(){if(pausedFrom==='response'&&run.done)finish();else next()}
 function finish(){
@@ -148,13 +148,13 @@ function results(){
   let title=a?(run.won?nextWorld?'아레나 클리어':'챔피언':'목숨 소진'):b?(run.total>points(ghost.results)?'듀얼 승리':run.total===points(ghost.results)?'동률':'라이벌 승리'):s?'런 종료':g?(run.won?'언플린칭':'건틀릿 종료'):run.dodges===5?'완벽한 회피':run.dodges===0?'다시 시도':run.record?'새 기록':'런 완료';
   let body='<div class="eyebrow">'+(a?places[run.level]:modes[run.mode])+(a&&run.won?' &nbsp; '+stars(run.stars):'')+'</div><h2>'+title+'</h2><div class="big display '+(run.dodges?'green':'coral')+'">'+fmt(run.total)+'</div>';
   let row=(x,y)=>'<div><div class="micro">'+x+'</div><div class="title">'+y+'</div></div>';
-  body+='<div class="statrow">'+row('Dodges',run.dodges+' / '+run.attempts.length)+row('Closest',fast?fast+' ms':'—')+row(b?'Rival':s||g?'Best':'Streak',b?fmt(points(ghost.results)):s||g?stats[run.mode]:run.bestStreak)+'</div>';
+  body+='<div class="statrow">'+row('회피',run.dodges+' / '+run.attempts.length)+row('최근접',fast?fast+' ms':'—')+row(b?'라이벌':s||g?'최고':'연속',b?fmt(points(ghost.results)):s||g?stats[run.mode]:run.bestStreak)+'</div>';
   if(!s&&!g){
-    const mark=ms=>ms===0?'Impact':ms>500?'Early':ms+' ms';
-    if(b)body+='<div class="summaryrow micro"><span>Round</span><b>You</b><b>Rival</b></div>';
+    const mark=ms=>ms===0?'충돌':ms>500?'너무 일찍':ms+' ms';
+    if(b)body+='<div class="summaryrow micro"><span>라운드</span><b>나</b><b>라이벌</b></div>';
     run.results.forEach((ms,i)=>{let id=run.list[i].id;body+='<div class="summaryrow"><img alt="" src="'+path(id)+'"><span>'+names[id]+'</span><b class="'+(score(ms)?ms<=100?'green':'':'coral')+'">'+mark(ms)+'</b><b class="vs">'+(b?mark(ghost.results[i]):'+'+fmt(score(ms)))+'</b></div>'})
   }
-  if(a&&run.won)body+='<p class="hint green">'+(nextWorld?places[run.level+1]:'The 21-round gauntlet')+' 해금</p>';
+  if(a&&run.won)body+='<p class="hint green">'+(nextWorld?places[run.level+1]:'21라운드 건틀릿')+' 해금</p>';
   else if(run.newBadges.length)body+='<p class="hint green">'+icon('medal')+' '+run.newBadges.join(' · ')+'</p>';
   else if(!run.dodges)body+='<p class="hint">타이머가 초록색으로 변하면, 0이 되기 전에 탭하세요.</p>';
   challengeData=encode(run.list,run.results);
@@ -163,18 +163,18 @@ function results(){
 }
 function share(){
   let link=offline?challengeData:location.origin+location.pathname+'?d='+challengeData;
-  let head=offline?'Duel code':'듀얼 링크';
+  let head=offline?'듀얼 코드':'듀얼 링크';
   sheet('share','<div class="eyebrow">목표 '+fmt(run.total)+'</div><h1>'+head+'</h1><p class="lead">'+(offline?'이 코드를 친구에게 보내세요. 친구는 설정의 듀얼 코드 입력에 붙여넣으면 됩니다.':'친구는 같은 5라운드를 플레이하며 당신의 타이밍이 나란히 표시됩니다.')+'</p><input id="link" aria-label="'+head+'" readonly value="'+link+'"><div class="actions">'+btn('copy',(offline?'코드':'링크')+' 복사','major','copy')+(navigator.share?btn('native','도전 공유','major alt','share'):'')+btn('back','결과로 돌아가기')+'</div>','back');
 }
 function enterCode(){
-  sheet('code','<h1>듀얼 플레이</h1><p class="lead">친구의 FLINCH 코드나 링크를 붙여넣으세요.</p><input type="text" autocomplete="off" maxlength="280" placeholder="Duel code" aria-label="Duel code" id="code"><div class="actions">'+btn('accept','듀얼 불러오기','major','play')+'</div>','settings');
+  sheet('code','<h1>듀얼 플레이</h1><p class="lead">친구의 FLINCH 코드나 링크를 붙여넣으세요.</p><input type="text" autocomplete="off" maxlength="280" placeholder="듀얼 코드" aria-label="듀얼 코드" id="code"><div class="actions">'+btn('accept','듀얼 불러오기','major','play')+'</div>','settings');
 }
 async function send(act){
   let l=$('link'),value=l.value;
   try{
     if(act==='native'){await navigator.share({title:'FLINCH',text:'FLINCH에서 '+fmt(run.total)+'점. 내 5라운드를 이길 수 있나요? '+(offline?'듀얼 코드 '+value:''),...(offline?{}:{url:value})})}
-    else{await navigator.clipboard.writeText(value);toast('Copied')}
-  }catch(e){if(e.name==='AbortError')return;l.focus();l.select();try{if(document.execCommand('copy')){toast('Copied');return}}catch{}toast('Select the text to copy it')}
+    else{await navigator.clipboard.writeText(value);toast('복사됨')}
+  }catch(e){if(e.name==='AbortError')return;l.focus();l.select();try{if(document.execCommand('copy')){toast('복사됨');return}}catch{}toast('텍스트를 선택해 복사하세요')}
 }
 async function card(){
   let a=document.createElement('canvas');a.width=1080;a.height=1350;let c=a.getContext('2d');
@@ -183,15 +183,15 @@ async function card(){
   c.drawImage(images.mark,147,564,786,146);
   function word(s,y,n,col='#fff'){c.fillStyle=col;c.font='italic 1000 '+n+'px Arial, sans-serif';c.textAlign='center';c.fillText(s,540,y,1010)}
   word(modes[run.mode].toUpperCase(),802,42);word(fmt(run.total)+' 점',960,153,'#d2ff5e');
-  let closest=run.results.filter(x=>score(x));word(run.dodges+' 회피'+(closest.length?'   /   '+Math.min(...closest)+' MS 여유':''),1040,47);
+  let closest=run.results.filter(x=>score(x));word(run.dodges+' 회피'+(closest.length?'   /   '+Math.min(...closest)+' ms 여유':''),1040,47);
   if(run.results.length===5){run.list.forEach((item,i)=>{let x=170+i*185,im=images[item.id],k=138/Math.max(im.width,im.height);c.drawImage(im,x-im.width*k/2,1145-im.height*k/2,im.width*k,im.height*k)})}
   word('얼마나 아슬아슬하게 피할 수 있나요?',1300,47,'#ff653b');
-  try{let l=document.createElement('a');l.download='FLINCH-'+run.total+'.png';l.href=a.toDataURL('image/png');l.click();toast('Score card created')}catch{toast('Image downloads are unavailable in this browser')}
+  try{let l=document.createElement('a');l.download='FLINCH-'+run.total+'.png';l.href=a.toDataURL('image/png');l.click();toast('스코어 카드를 만들었습니다')}catch{toast('이 브라우저에서는 이미지를 저장할 수 없습니다')}
 }
 const actions={home,settings,rush:()=>begin('rush'),stats:statsPage,map:campaign,code:enterCode,daily:()=>info('daily'),endless:()=>info('endless'),gauntlet:()=>info('gauntlet'),pause,resume,again:()=>begin(run.mode,run.level),back:results,share,copy:()=>send('copy'),native:()=>send('native'),card,
   audio(){stats.sound=!stats.sound;save();home();if(stats.sound)sound.click()},
   async full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();settings()}catch{toast('여기서는 전체 화면을 쓸 수 없습니다')}},
-  accept(){let d=decode($('code').value.trim().split('?d=').at(-1));if(d){ghost=d;duel()}else toast('Please check the duel code')},
+  accept(){let d=decode($('code').value.trim().split('?d=').at(-1));if(d){ghost=d;duel()}else toast('듀얼 코드를 확인하세요')},
   reload(){location.reload()}
 };
 ui.addEventListener('click',ev=>{
@@ -247,7 +247,7 @@ function tick(t){
   painted=true;
 }
 function loadError(){
-  sheet('error','<h2>아레나를 불러오지 못했습니다</h2><p class="lead">연결을 확인하고 다시 시도하세요.</p>'+btn('reload','Retry','major','rotate'),'');
+  sheet('error','<h2>아레나를 불러오지 못했습니다</h2><p class="lead">연결을 확인하고 다시 시도하세요.</p>'+btn('reload','다시 시도','major','rotate'),'');
 }
 let loaded;
 async function boot(){

@@ -201,7 +201,7 @@ class Velocity{
      c.save();c.beginPath();c.arc(0,0,R*.926,0,TAU);c.clip();
      if(r.mission||k===skies.length-1){
        c.fillStyle='#001627';c.fillRect(-R,-R,2*R,2*R);
-       c.fillStyle='#c7fff8';c.font='italic 1000 '+(R*.232)+'px Arial';c.textAlign='center';c.fillText('FINISH',0,-R*.29)
+       c.fillStyle='#c7fff8';c.font='italic 1000 '+(R*.232)+'px Arial';c.textAlign='center';c.fillText('피니시',0,-R*.29)
      }else {c.globalAlpha*=.97;c.drawImage(next,-R*2,-R*1.36,R*4,R*2)} c.restore();
      c.globalCompositeOperation='lighter';for(let i=0;i<7;i++){
        let a=t*(i%2?1.5:-.93)+i*1.44;arc(R*(.8+.025*i),a,a+1.65,max(1,P*.07),i%2?'#ffffff':'#52feff');
@@ -490,7 +490,7 @@ class Velocity{
   if(r.ghost&&r.ghostZ>-1&&r.z<r.ghost.end){
     let q=v.at(r.ghostX,2.7,r.z+(v.first?12:0)+clamp(7+(r.ghostZ-r.z)*.116,3.4,42));
     this.pilot.paint(c,{roll:0,warp:0},q[0],q[1],q[2]*3.32,t,true);
-    c.save();c.font='bold '+max(11,m*.02)+'px Arial';c.fillStyle='#fff2b6';c.textAlign='center';c.fillText((r.ghost.label||'RIVAL').toUpperCase(),q[0],q[1]-q[2]*.8);c.restore();
+    c.save();c.font='bold '+max(11,m*.02)+'px Arial';c.fillStyle='#fff2b6';c.textAlign='center';c.fillText((r.ghost.label||'라이벌').toUpperCase(),q[0],q[1]-q[2]*.8);c.restore();
   }
   if(r.flick>0&&!calm){
     let u=1-r.flick;for(let j=0;j<8;j++){c.save();c.globalAlpha=(1-u)*.24;c.beginPath();c.ellipse(p[0],p[1],width*(.6+u*4+j*.05),width*(.18+u*2),v.bank,0,TAU);c.lineWidth=m*.007;c.strokeStyle=j%2?'#f9b1ff':ring;c.stroke();c.restore()}
